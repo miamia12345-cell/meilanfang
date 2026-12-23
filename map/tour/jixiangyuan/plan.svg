@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 490" font-family="Microsoft YaHei, sans-serif" font-size="18" text-anchor="middle" fill="#432a1b">
+<rect width="780" height="490" fill="#faf0dc"/>
+<defs>
+ <pattern id="chairs" width="46" height="44" patternUnits="userSpaceOnUse">
+  <path d="M5 7h36v10H5zM9 22h10v10H9zm18 0h10v10H27z" fill="#cfac76" stroke="#886643"/>
+ </pattern>
+ <marker orient="auto" id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#a23c27"/></marker>
+</defs>
+<rect x="38" y="24" width="465" height="390" fill="#f0dfc1" stroke="#5c4534" stroke-width="3"/>
+<path d="M183 30h174v125H183z" fill="#a65738"/>
+<path d="M182 155H358" stroke="#dbac55" stroke-width="6"/>
+<text x="270" y="74" fill="#fff4d7" font-size="23">戏　台</text><text x="270" y="112" fill="#fff4d7">台口宽 5.5 米</text>
+<path d="M365 30H496V155H365Z" fill="#245749"/><text x="430" y="68" fill="white">侧台</text>
+<text x="109" y="96">乐队方台</text>
+<rect x="138" y="176" width="276" height="216" fill="url(#chairs)"/>
+<path d="M46 176h69v218H46zm381 0h69v218h-69z" fill="#d0ba91"/>
+<text x="80" y="244"><tspan>楼</tspan><tspan x="80" dy="29">上</tspan><tspan x="80" dy="29">包</tspan><tspan x="80" dy="29">厢</tspan></text>
+<text x="460" y="244"><tspan>楼</tspan><tspan x="460" dy="29">上</tspan><tspan x="460" dy="29">包</tspan><tspan x="460" dy="29">厢</tspan></text>
+<rect x="228" y="263" width="84" height="37" fill="#f8ebd1"/><text x="270" y="289">池 座</text>
+<path d="M270 427V316M270 253V240M292 214Q410 187 427 128" stroke="#a23c27" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#arr)"/>
+<circle cx="270" cy="218" r="20" fill="#962d20"/><circle cx="430" cy="103" r="20" fill="#962d20"/>
+<text x="270" y="225" fill="white">1</text><text x="430" y="110" fill="white">2</text>
+<text x="270" y="459">园　门</text>
+<text x="638" y="103" font-size="22" fill="#982e1c">观演视点</text>
+<path d="M546 129H731" stroke="#9c7e57"/>
+<text x="638" y="175">①　池座望向戏台</text><text x="638" y="217">②　帘后回望观众</text>
+<text x="638" y="310" font-size="16">虚线为体验顺序</text><text x="638" y="340" font-size="16">布局示意，未按比例</text>
+</svg>

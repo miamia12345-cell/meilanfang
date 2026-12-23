@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="沿北京城市空间，浏览梅兰芳的演出、居住与纪念记忆。">
+  <title>空间·足迹｜梅兰芳与北京</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./css/map.css">
+  <link rel="stylesheet" href="../assets/css/map-nav.css">
+  <script src="./vendor/leaflet.js" defer></script>
+  <script src="./data/places.js" defer></script>
+  <script src="./data/osm-context.js" defer></script>
+  <script>
+    window.MEI_MAP_CONFIG = Object.assign({}, window.MEI_MAP_CONFIG, {
+      homeUrl: '../index.html#stages'
+    });
+  </script>
+  <script src="./js/app.js" defer></script>
+  <link rel="stylesheet" href="./css/journey.css">
+  <script defer src="./js/journey.js"></script>
+</head>
+<body class="with-site-nav">
+  <a class="skip-link" href="#places">跳转到地点列表</a>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html#home" aria-label="返回首页序厅">梅兰芳与北京</a>
+      <nav class="nav-links" aria-label="全站导航">
+        <a href="../index.html#stages" data-nav="time">时间</a>
+        <a href="./index.html" data-nav="space" class="active" aria-current="page">空间</a>
+        <a href="../index.html#about" data-nav="about">关于</a>
+      </nav>
+    </div>
+  </header>
+  <div class="site-shell">
+    <header class="page-header">
+      <div class="header-topline"><span class="brand-mark" aria-hidden="true">梅</span><span>梅兰芳数字记忆 · 北京记忆</span><a id="home-link" class="home-link" hidden>返回时间轴 <span aria-hidden="true">↗</span></a></div>
+      <div class="title-row"><div><p class="eyebrow">BEIJING · MEMORY ATLAS</p><h1>梅兰芳与北京<span>／空间记忆地图</span></h1><p class="intro">从登台、居住到纪念，沿着城市空间重访梅兰芳的艺术生命。</p></div><button type="button" class="tour-launch" data-tour="guanghelou"><b>开启全景漫游　→</b><span>广和楼 · 吉祥园 · 梅兰芳故居</span></button><div class="header-number" aria-label="九处记忆地点"><strong>09</strong><span>处记忆地点</span></div></div>
+    </header>
+    <main class="workspace" id="main-content">
+      <aside class="browse-panel" aria-labelledby="browse-title">
+        <div class="panel-head"><div><p class="section-kicker">EXPLORE THE PLACES</p><h2 id="browse-title">地点目录</h2></div><span class="count" id="result-count">9 处</span></div>
+        <label class="search-box"><span class="sr-only">搜索地点、剧目或街道</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索地点、剧目或街道" autocomplete="off"></label>
+        <div class="filter-label">按空间类型浏览</div>
+        <div class="filters" id="filters" role="group" aria-label="地点分类"><button type="button" class="filter active" data-category="all" aria-pressed="true">全部 <span>9</span></button><button type="button" class="filter" data-category="performance" aria-pressed="false">演出空间 <span>6</span></button><button type="button" class="filter" data-category="residence" aria-pressed="false">居住旧址 <span>1</span></button><button type="button" class="filter" data-category="memory" aria-pressed="false">纪念传承 <span>2</span></button></div>
+        <div class="list-heading"><span>按相关年代排序</span><span aria-hidden="true">↓</span></div>
+        <div id="places" class="place-list" aria-live="polite"></div>
+        <p class="list-footnote">部分旧址仅示意街区位置；全览时相邻标记以细线展开，具体精度见地点详情。</p>
+      </aside>
+      <section class="map-panel" aria-label="北京记忆地点地图">
+        <div id="map" class="map" role="application" aria-label="可缩放的北京地图，地点也可通过左侧列表访问"></div>
+        <div class="map-topnote"><span class="signal" aria-hidden="true"></span><span>北京 · 真实地图</span></div>
+        <div class="map-zones" role="group" aria-label="快速查看北京街区"><button type="button" data-zone="qianmen">前门戏园</button><button type="button" data-zone="wangfujing">王府井</button><button type="button" data-zone="xicheng">西城晚年</button></div>
+        <p id="map-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div class="map-legend" aria-label="地图图例"><span><i class="legend-dot performance"></i>演出空间</span><span><i class="legend-dot residence"></i>居住旧址</span><span><i class="legend-dot memory"></i>纪念传承</span><span title="主题关联，并非实际路线"><i class="legend-line"></i>空间关联</span></div>
+        <button class="overview-button" id="overview" type="button" title="查看全部地图点位">↗ <span>全览</span></button>
+      </section>
+      <aside class="detail-panel" id="detail" aria-live="polite" aria-labelledby="detail-title"><div class="detail-empty"><span class="empty-ornament" aria-hidden="true">京</span><p class="section-kicker">A CITY OF STAGES</p><h2 id="detail-title">从一处地点开始</h2><p>选择地图标记或地点目录，阅读这座城市与梅兰芳交汇的故事。</p><div class="empty-line" aria-hidden="true"></div><span class="empty-hint">九处地点 · 三类空间 · 一座北京城</span></div></aside>
+    </main>
+    <footer class="page-footer"><span>梅兰芳数字记忆 · 地图模块</span><span>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a> · 史料出处见各地点</span></footer>
+  </div>
+</body>
+</html>

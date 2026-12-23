@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191817">
+  <meta name="description" content="梅兰芳与北京——时空交织中的城市记忆数字专题网站">
+  <title>梅兰芳与北京｜时空交织中的城市记忆</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/site.css?v=4">
+  <link rel="stylesheet" href="./assets/css/time-page.css?v=2">
+  <link rel="stylesheet" href="./assets/css/time-enhancements.css">
+  <link rel="stylesheet" href="./assets/css/stages.css?v=3">
+</head>
+<body class="is-home">
+  <header class="site-nav" id="siteNav" hidden>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home" aria-label="返回首页序厅">梅兰芳与北京</a>
+      <nav class="nav-links" aria-label="全站导航">
+        <a href="#stages" data-nav="time">时间</a>
+        <a href="./map/index.html" data-nav="space">空间</a>
+        <a href="#about" data-nav="about">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view home-view" id="home" aria-label="首页序厅">
+      <div class="stage-frame" aria-hidden="true">
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+        <div class="proscenium"></div>
+      </div>
+
+      <div class="video-stage" id="videoStage">
+        <div class="video-fallback" id="videoFallback">
+          <div class="fallback-ring" aria-hidden="true"></div>
+          <p class="fallback-label">梅兰芳与北京</p>
+        </div>
+      </div>
+
+      <div class="home-shade" aria-hidden="true"></div>
+
+      <div class="home-content">
+        <p class="home-eyebrow">北京记忆 · 数字记忆建构</p>
+        <h1 class="home-title">梅兰芳与北京</h1>
+        <p class="home-subtitle">时空交织中的城市记忆</p>
+        <p class="home-note">以时间为轴，以空间为锚，以档案为证。</p>
+        <button class="enter-button" id="enterButton" type="button">
+          <span>进入</span><span class="enter-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="home-controls" aria-label="首页播放控制">
+        <button class="control-button" id="soundButton" type="button" aria-pressed="false">开启声音</button>
+        <button class="control-button" id="playButton" type="button" hidden>暂停影像</button>
+        <span class="video-status" id="videoStatus" role="status"></span>
+      </div>
+
+      <div class="home-foot" aria-hidden="true">
+        <span>1894 — 1961</span>
+        <span>一人 · 一城 · 一段仍在继续的记忆</span>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="view content-view stages-view" id="stages" aria-labelledby="stagesTitle" hidden>
+      <div class="stages-inner">
+        <h2 class="stages-lead" id="stagesTitle">一个人的一生，可以被写成一部艺术史，也可以被还原成一张城市地图。下面五段按时间排开，每一段都落在北京城里几处具体的街巷与戏楼——点开一段，从那一年的那座戏楼读起。</h2>
+        <div class="stage-grid">
+          <button class="stage-card" type="button" data-stage="0">
+            <span class="stage-no">壹</span>
+            <span class="stage-years">1894 — 1912</span>
+            <span class="stage-title">生与启蒙</span>
+            <span class="stage-desc">从祖宅的一方院落，到广和楼第一次亮起的灯。</span>
+            <span class="stage-route">李铁拐斜街 → 百顺胡同 → 前门外肉市街</span>
+            <span class="stage-count"><strong>4</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="1">
+            <span class="stage-no">贰</span>
+            <span class="stage-years">1913 — 1932</span>
+            <span class="stage-title">成名与革新</span>
+            <span class="stage-desc">吉祥园的新戏、开明戏院的国际访客、无量大人胡同的客厅。</span>
+            <span class="stage-route">金鱼胡同 → 珠市口 → 粮食店街 → 无量大人胡同</span>
+            <span class="stage-count"><strong>17</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="2">
+            <span class="stage-no">叁</span>
+            <span class="stage-years">1932 — 1949</span>
+            <span class="stage-title">离京与坚守</span>
+            <span class="stage-desc">城外的十七年。空间离开了北京，记忆仍在延续。</span>
+            <span class="stage-route">无量大人胡同宅第空置 · 辗转上海、香港</span>
+            <span class="stage-count"><strong>5</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="3">
+            <span class="stage-no">肆</span>
+            <span class="stage-years">1949 — 1961</span>
+            <span class="stage-title">归京与最后十年</span>
+            <span class="stage-desc">回到护国寺街 9 号。居所与人民剧场相距一百五十米。</span>
+            <span class="stage-route">护国寺街 9 号 ⇌ 护国寺街 74 号</span>
+            <span class="stage-count"><strong>10</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="4">
+            <span class="stage-no">伍</span>
+            <span class="stage-years">1961 — 今</span>
+            <span class="stage-title">记忆延续</span>
+            <span class="stage-desc">旧居成为纪念馆，剧院以他命名。</span>
+            <span class="stage-route">护国寺街 · 青云胡同 → 平安里西大街</span>
+            <span class="stage-count"><strong>6</strong> 个时间节点</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view content-view time-view" id="time" aria-labelledby="timeTitle" hidden>
+  <div class="prog"><i id="progFill"></i></div>
+  <button class="stage-back" id="stageBack" type="button">← 返回时段选择</button>
+  <div id="timePage">
+    <header class="time-page-head" hidden>
+      <h2 id="timeTitle">时间·人生</h2>
+    </header>
+    <section class="ch" id="preface" style="background:var(--paper)">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>导 语</div>
+      <div class="ch-years">为什么是“北京记忆”</div>
+    </div>
+    <div class="ch-main">
+      <div class="prose">
+        <p class="ch-lead">梅兰芳的一生，可以被写成一部艺术史，也可以被还原成一张城市地图。</p>
+        <p>前者关心他唱了什么、改了什么；后者关心他在哪里出生、在哪里学戏、在哪里第一次听见掌声，又在哪里最后一次走上舞台。前一种叙述已经足够多，后一种还很稀少。</p>
+        <p>北京对梅兰芳不是背景，而是条件。前门外大栅栏的胡同给了他最初的行业关系；内城王府井一带的新式戏楼给了他革新的舞台；无量大人胡同的四合院让一位演员的私人住宅变成中外文化人的会客厅；护国寺街9号则在他身后成为公共纪念空间。空间的每一次迁移，都对应着身份的每一次变化。</p>
+        <p>因此本项目采取三个原则：以时间为轴，把 1894 至 1961 之间的事件按四个阶段排列；以空间为锚，把事件落回具体的街巷与建筑；以档案为证，每一条叙述都尽量对应可核查的图片、戏单、报刊或影像。</p>
+        <p>这不是一份传记的复述，而是一次“记忆的空间化”尝试：让读者看见一个人如何被一座城市塑造，又如何在身后被这座城市重新安置。</p>
+      </div>
+      <div class="quote">
+        <p>畹华之艺，得于北京者深。</p>
+        <cite>—— 时人评语</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c1" data-st="0" id="ch-0">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>壹</div>
+      <div class="ch-years">1894 — 1912</div>
+      <h2 class="ch-title">出生、成长与艺术启蒙</h2>
+      <div class="ch-judge">从祖宅的一方院落，到广和楼第一次亮起的灯。</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">一个人的原点往往不是他自己选的。1894 年冬天，前门外李铁拐斜街的梅家老宅里，这个孩子出生在一个正在往下走的梨园世家。</p>
+      <div class="prose">
+        <p>祖父梅巧玲是“同光十三绝”之一，主持四喜班，在晚清北京的戏园界有很高的声望；伯父梅雨田是著名琴师。这样的家世意味着两件事：一是他从一开始就站在行业内部，二是家道的下滑也来得比别人更快。庚子年间八国联军入城，梅家与其他北京人家一样遭受损失，生活从宽裕转向拮据。</p>
+        <p>1901 年前后，全家迁往百顺胡同。这条位于宣南的胡同里住着不少伶人，杨小楼等人也在附近。对一个孩子来说，这意味着他的童年玩伴与未来的同行是同一批人——1902 年，他拜吴菱仙为师学青衣，开始日复一日的吊嗓、下腰、走圆场。</p>
+        <p>1904 年 8 月 17 日，十岁的他在广和楼演《长生殿·鹊桥密誓》，饰织女。广和楼在前门外肉市街，是清代北京最知名的戏园之一，观众席是长条凳，台下有茶房穿梭。这一天的意义不在于演得多好，而在于一个坐标被永久地固定下来：他的舞台生涯从这座建筑开始。</p>
+        <p>此后数年，他搭班学艺、边演边学，1907 年前后迁居青云胡同（芦草园一带），1910 年与王明华结婚。也差不多在这段时间，他养起了鸽子——鸽群绕屋而飞，他要盯着看，这成为日后练眼神的一段日常。这些琐碎的空间细节，构成了一个演员在被“发现”之前的全部生活。</p>
+      </div>
+
+      <div class="quote">
+        <p>初登广和楼，年十岁，演织女。</p>
+        <cite>—— 据年谱记述</cite>
+      </div>
+
+      <ol class="nodes" data-stage="0"></ol>
+
+      <div class="duo">
+        <figure class="fig wide rev-up">
+          <img alt="1907年广和茶楼戏单" data-src="./assets/img-optimized/img-01.webp">
+          
+        </figure>
+        <div class="duo-txt">
+          <h4><em>图 版 · 一</em>广和楼的戏单</h4>
+          <p>这张 1907 年的广和茶楼戏单，是目前能见到的、与梅兰芳早期演出空间直接相关的实物之一。戏单上按出目排列演员与剧目，是当时观众购票的唯一依据，也是今天复原戏园日常的最可靠材料。</p>
+          <p>戏单所记录的不只是剧目，还有一套城市作息：白天开戏、夜戏收场，观众在茶香与嗑瓜子声里看完整场。理解这一点，才能理解“舞台生涯的起点”究竟意味着什么。</p>
+          <p style="font-size:12px;color:var(--mute);letter-spacing:.06em">素材：上海图书馆藏 · 国家图书馆展览图</p>
+        </div>
+      </div>
+
+      <div class="duo rev">
+        <figure class="fig wide rev-up">
+          <img alt="1909年广德楼三月初八戏单" data-src="./assets/img-optimized/img-02.webp">
+          
+          <figcaption>1909 年三月初八 广德楼戏单</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>图 版 · 二</em>两张戏单，五年之间</h4>
+          <p>上面那张是 1907 年的广和楼，这一张是 1909 年的广德楼。两张纸相隔两年，中间是一个演员从“搭班学艺”走向“挂头牌”的过程。</p>
+          <p>戏单上的排列顺序本身就是行业位置的证明：名字越靠前，戏份越重。今天要复原一个演员在某个年份的实际地位，戏单往往比回忆录更可靠——回忆录会被后来的名声改写，戏单不会。</p>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ch c2" data-st="1" id="ch-1">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>贰</div>
+      <div class="ch-years">1913 — 1932</div>
+      <h2 class="ch-title">成名、革新与文化交往</h2>
+      <div class="ch-judge">吉祥园的新戏、开明戏院的国际访客、无量大人胡同的客厅——一条可以步行走完的文化半径。</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">1913 年第一次南下上海，是他真正“看见现代”的时刻。新式舞台的灯光、布景与观众席，让他意识到京剧可以不必只是堂会与老戏。</p>
+      <div class="prose">
+        <p>回到北京后，他的创作进入爆发期。1914 年编演时装新戏《孽海波澜》，把当时的时事搬上京剧舞台；1915 年在王府井金鱼胡同的吉祥园首演《嫦娥奔月》，古装新戏自此确立——旦角的妆扮、发式、身段随之整体改变。此后《天女散花》《黛玉葬花》《千金一笑》《麻姑献寿》《红线盗盒》接连问世，“云路”绸舞成为被反复传承的段落。</p>
+        <p>与创作并行的，是空间的扩张。1920 年购入东城无量大人胡同的宅院，此后扩建荷花池、长廊与假山；1924 年印度诗人泰戈尔访华，在开明戏院看他演《洛神》，并赠以孟加拉文题诗的纨扇；1926 年又在宅中接待瑞典王储夫妇。住宅成了会客厅，“梅宅”成为民国北京一个特殊的文化场所——一位演员的私人空间，承担了公共外交的功能。</p>
+        <p>1922 年 2 月 15 日，他与杨小楼合作，在珠市口的第一舞台首演《霸王别姬》。这座新式剧场与吉祥园、开明戏院、真光剧场、中和戏院一起，构成了他二十年代的活动半径：从王府井到前门，步行可达。1927 年《顺天时报》评选“四大名旦”，他列首位；1928 年《凤还巢》在粮食店街的中和戏院首演；1930 年赴美巡演，获荣誉文学博士学位。</p>
+        <p>1931 年九一八事变后，局势骤变。1932 年他迁居上海，无量大人胡同的宅院此后空置并最终变卖。一个以北京为圆心的时代，在这里画上句点。</p>
+      </div>
+
+      <ol class="nodes" data-stage="1"></ol>
+
+      <div class="duo">
+        <figure class="fig tall rev-up">
+          <img alt="梅兰芳饰嫦娥" data-src="./assets/img-optimized/img-03.webp">
+          
+          <figcaption>《嫦娥奔月》饰嫦娥 · 1915 年首演于王府井金鱼胡同吉祥园</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>剧 目 · 一</em>《嫦娥奔月》：古装新戏的起点</h4>
+          <p>1915 年，他在吉祥园首演《嫦娥奔月》。这出戏的意义不在故事，而在扮相：从这出戏开始，古装头面、贴片子、长裙水袖被系统确立，取代了此前旦角演神话人物时沿用的清装与时装，成为后来几十年旦角的基本形象。</p>
+          <p>同一时期，吉祥园是北京内城第一家面向普通观众的新式戏楼。选择在这里演新戏，让“新扮相”与“新观众”同时发生——空间的更替与表演的更替，是同一件事的两面。</p>
+        </div>
+      </div>
+
+      <div class="duo rev">
+        <figure class="fig tall rev-up">
+          <img alt="《天女散花》梅兰芳饰天女" data-src="./assets/img-optimized/img-04.webp">
+          
+          <figcaption>《天女散花》饰天女 · 1917 年首演 · 梅兰芳纪念馆藏</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>剧 目 · 二</em>《天女散花》与“云路”绸舞</h4>
+          <p>1917 年首演的《天女散花》把一段两丈余的长绸变成身体的一部分。“云路”一场的绸舞此后被反复传授、改编，是梅派身段里流传最广的段落之一。</p>
+          <p>1930 年访美时，他带去的剧目中仍有这一出。同一段绸舞，在北平的戏园和纽约的剧场里被不同观众看见——这也是本项目把“剧目”与“空间”并置的原因。</p>
+        </div>
+      </div>
+
+      <div class="aud" data-track="0">
+        <button class="aud-btn">▶</button>
+        <div class="aud-info">
+          <b>《天女散花》唱段</b>
+          <span>1917 年首演剧目 · 项目收集录音 · 1′40″</span>
+        </div>
+        <div class="aud-wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="aud-tag">可播放</span>
+      </div>
+
+      <div class="duo">
+        <figure class="fig tall rev-up">
+          <img alt="梅兰芳与杨小楼合演《霸王别姬》" data-src="./assets/img-optimized/img-05.webp">
+          
+          <figcaption>《霸王别姬》梅兰芳饰虞姬、杨小楼饰项羽 · 1922 年首演于珠市口第一舞台</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>剧 目 · 三</em>与杨小楼的合演</h4>
+          <p>1922 年 2 月 15 日，《霸王别姬》在珠市口的第一舞台首演。杨小楼的项羽与他的虞姬，一刚一柔，把“英雄末路”演成了双人戏而非独角戏。</p>
+          <p>这出戏后来成为梅派最常演的剧目之一，但最初的成功依赖两位演员的配合——京剧的“名角”从来不是孤立的存在，这一点在后来的单人化叙述里常常被抹去。</p>
+        </div>
+      </div>
+
+      <div class="aud" data-track="1">
+        <button class="aud-btn">▶</button>
+        <div class="aud-info">
+          <b>《霸王别姬》唱段</b>
+          <span>1922 年首演剧目 · 项目收集录音 · 3′02″</span>
+        </div>
+        <div class="aud-wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="aud-tag">可播放</span>
+      </div>
+
+      <div class="strip">
+        <figure>
+          <div class="fig"><img alt="《嫦娥奔月》演出戏单" data-src="./assets/img-optimized/img-06.webp"></div>
+          <figcaption>《嫦娥奔月》演出戏单<br>首演凭证</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="《嫦娥奔月》唱片" data-src="./assets/img-optimized/img-07.webp"></div>
+          <figcaption>《嫦娥奔月》唱片<br>声音的另一种留存</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="顺天时报五大名伶选票" data-src="./assets/img-optimized/img-08.webp"></div>
+          <figcaption>《顺天时报》五大名伶选票<br>1927 年评选物证</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="四大名旦合影" data-src="./assets/img-optimized/img-09.webp"></div>
+          <figcaption>“四大名旦”合影<br>梅、尚、程、荀</figcaption>
+        </figure>
+      </div>
+      <div class="strip-cap">档案 · 从左至右：戏单、唱片、选票、合影——四件不同介质的“证据”，指向同一件事：一个新剧目的诞生从来不只是台上那两小时。</div>
+
+      <div class="duo rev">
+        <figure class="fig wide rev-up">
+          <img alt="泰戈尔题诗纨扇" data-src="./assets/img-optimized/img-10.webp">
+          
+          <figcaption>泰戈尔赠梅兰芳孟加拉文题诗纨扇 · 2024 年恭王府博物馆展出 · 原件藏梅兰芳纪念馆</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>物 证 · 一</em>一把纨扇上的两种文字</h4>
+          <p>1924 年泰戈尔访华，在开明戏院观看《洛神》后，以孟加拉文在纨扇上题诗相赠。扇面一侧是孟加拉文，另一侧是中文题记——两种文字并置在同一件器物上。</p>
+          <p>它说明了一件事：1920 年代的北京，一位京剧演员的观众席里可以坐着诺贝尔文学奖得主。城市空间的开放性，是艺术革新得以发生的前提。</p>
+          <p style="font-size:12px;color:var(--mute);letter-spacing:.06em">△ 到访日期与具体场次表述尚存不同记载。</p>
+        </div>
+      </div>
+
+      <div class="strip plate">
+        <figure>
+          <div class="fig"><img alt="改良后的虞姬古装衣" data-src="./assets/img-optimized/img-11.webp"></div>
+          <figcaption>改良虞姬古装衣<br>表演革新的实物证据 · 实地拍摄</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="印度画家难达婆薮赠梅兰芳油画《洛神》" data-src="./assets/img-optimized/img-12.webp"></div>
+          <figcaption>难达婆薮赠油画《洛神》<br>印度画家所作 · 国际交往物证</figcaption>
+        </figure>
+      </div>
+      <div class="strip-cap">实物 · 一件是戏衣的改制，一件是异国画家笔下的《洛神》——表演革新与跨文化观看，在两位不同国籍的创作者手里同时发生。</div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c3" data-st="2" id="ch-2">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>叁</div>
+      <div class="ch-years">1932 — 1949</div>
+      <h2 class="ch-title">离京岁月与时代抉择</h2>
+      <div class="ch-judge">城外的十七年。空间离开了北京，记忆仍在延续，只是换了坐标。</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">1932 年迁居上海，是这个人一生中与北京最长的一次分离。此后十七年，他在北京没有固定的居所。</p>
+      <div class="prose">
+        <p>1935 年应邀赴苏联演出，他拒绝取道伪满洲国，苏方派专轮接运。在莫斯科与列宁格勒，他与斯坦尼斯拉夫斯基、梅耶荷德等人座谈，京剧的程式第一次被放在世界戏剧体系的坐标系里讨论。这次出访让“梅兰芳体系”成为一个跨语言的概念。</p>
+        <p>1937 年抗战全面爆发后，他辗转香港。1941 年香港沦陷，他蓄须明志，罢演八年，以卖画维持生计。对一个以嗓音与身体为职业的演员来说，这是把自己最重要的资本主动封存。抗战胜利后，他剃去长须，闭门试嗓，重新筹备复出。</p>
+        <p>1946 年，周恩来在上海秘密会见他，劝其留在大陆。1949 年 7 月，他赴北平出席中华全国文学艺术工作者代表大会；10 月 1 日，登上天安门城楼参加开国大典——这一天，他重新成为这座城市公共仪式的一部分。</p>
+        <p>这一阶段的北京，在叙事里几乎是缺席的。但正是这段缺席，让“回到北京”在下一阶段具有了重量：1951 年他重新在城里安家，选的是护国寺街 9 号，而不是当年的无量大人胡同。</p>
+      </div>
+
+      <div class="quote">
+        <p>蓄须八年，不登台，不授徒。</p>
+        <cite>—— 抗战期间自述大意</cite>
+      </div>
+
+      <ol class="nodes" data-stage="2"></ol>
+
+      <div class="duo">
+        <figure class="fig tall rev-up">
+          <img alt="梅兰芳蓄须明志照" data-src="./assets/img-optimized/img-13.webp">
+          
+          <figcaption>蓄须明志 · 抗战期间</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>影 像 · 一</em>胡须与沉默</h4>
+          <p>抗战期间，他蓄起胡须，停止登台，也停止授徒。对一位旦角演员来说，胡须是最直接的“不能演”标志——它比任何声明都清楚，而且无法被误读。</p>
+          <p>这一时期他在北平、香港、上海之间辗转，靠卖画与典当维持生计。本章的空间线索因此是断裂的：地图上几乎不再出现新的点位，只有城外的一串地名——香港、上海、贵阳、重庆。</p>
+          
+        </div>
+      </div>
+
+      <div class="duo rev">
+        <figure class="fig tall rev-up">
+          <img alt="《生死恨》剧照" data-src="./assets/img-optimized/img-27.png">
+        </figure>
+        <div class="duo-txt">
+          <h4><em>剧 目 · 生死恨</em>一部戏与一个时代</h4>
+          <p>《生死恨》以宋金交战为背景，写乱世中一对夫妻的离散。它首演于抗战前夜，此后被反复演出，成为梅派剧目中“家国之痛”最集中的一部。</p>
+          <p>把这部剧照放在“离京与坚守”这一章，是因为它提供了一个对照：舞台上的离散与舞台下的拒演，在同一个时间段里互为镜像。艺术表达与个人选择，在这里是同一种姿态的两种形式。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ch c4" data-st="3" id="ch-3">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>肆</div>
+      <div class="ch-years">1949 — 1961</div>
+      <h2 class="ch-title">回归北京与艺术生涯最后十年</h2>
+      <div class="ch-judge">回到护国寺街 9 号。居所与人民剧场相距一百五十米，日常与舞台几乎重叠。</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">1951 年，他搬进护国寺街 9 号。这是一处原本属于清末庆王府的两进四合院，占地约一千平方米，书房名“缀玉轩”。</p>
+      <div class="prose">
+        <p>这处院子的位置很特别：胡同东口不远就是护国寺街 74 号的北京人民剧场。两者相距约一百五十米，步行两三分钟。1955 年 5 月 4 日，人民剧场开幕，他演出《穆柯寨》；1959 年 5 月 25 日，《穆桂英挂帅》在这里首演。对一个六十岁的演员来说，家与剧场的距离被压缩到这个尺度，意味着排戏、走台、会客、休息可以在同一条胡同里完成。</p>
+        <p>同一时期，他的身份也在变化。1950 年起出任中国戏曲研究院院长，参与戏曲改革与研究，从单纯的表演者转向制度的参与者。1953 年赴朝鲜慰问志愿军演出，1955 年举办舞台生活五十年纪念活动，1956 年第三次访日并赴湖南演出，1957 年获国际舞蹈协会荣誉奖章。</p>
+        <p>1960 年，他参与《游园惊梦》彩色电影的拍摄，把舞台身段转化为胶片语言。1961 年 5 月 31 日，他为中国科学院科学工作者演出《穆桂英挂帅》——这是他一生的最后一次登台，地点在海淀中关村，已经出了旧城。同年 8 月 8 日，他在北京逝世。</p>
+        <p>从护国寺街到中关村，这条路线恰好跨越了整个二十世纪北京城市空间的扩张。一个人的最后十年，与一座城的现代化进程重叠在一起。</p>
+      </div>
+
+      <ol class="nodes" data-stage="3"></ol>
+
+      <div class="duo">
+        <figure class="fig wide rev-up">
+          <img alt="1949年开国大典上的梅兰芳" data-src="./assets/img-optimized/img-14.webp">
+          
+          <figcaption>1949 年 10 月 1 日 · 开国大典 · 天安门广场</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>影 像 · 一</em>回到北京的那一天</h4>
+          <p>1949 年，他从上海回到北京。这一年他五十五岁，身份已不只是演员：7 月出席第一次文代会，9 月在政协一届全体会议上发言，10 月 1 日站在天安门广场的人群里。</p>
+          <p>从 1932 年离京到 1949 年归来，中间隔了十七年。地图上，这段空白是本章最需要解释的部分——一个人的空间轨迹，在这里先断裂，再重新接上。</p>
+          
+        </div>
+      </div>
+
+      <div class="duo rev">
+        <figure class="fig tall rev-up">
+          <img alt="梅兰芳饰《穆桂英挂帅》剧照" data-src="./assets/img-optimized/img-15.webp">
+          
+          <figcaption>梅兰芳饰《穆桂英挂帅》剧照 · 非 1959 年首演现场影像</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>剧 目 · 穆桂英挂帅</em>一生新排剧目的收官</h4>
+          <p>1959 年，为国庆十周年，他把豫剧《穆桂英挂帅》移植为京剧，饰五十三岁的穆桂英。这出戏的特别之处在于：主角不是少女，而是一位重新披挂上阵的中年女性。</p>
+          <p>两年后，他正是以这出戏完成最后一次登台。剧目内容与人生阶段在这里形成了一个无法预先设计的重合——这也是本项目在“空间”之外，仍然保留“剧目”线索的原因。</p>
+        </div>
+      </div>
+
+      <div class="strip">
+        <figure>
+          <div class="fig"><img alt="1949年7月文代会现场" data-src="./assets/img-optimized/img-16.webp"></div>
+          <figcaption>1949.7 第一次文代会<br>北京</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="1949年9月政协会议发言" data-src="./assets/img-optimized/img-17.webp"></div>
+          <figcaption>1949.9 政协一届全体会议<br>发言</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="政协会议合影" data-src="./assets/img-optimized/img-18.webp"></div>
+          <figcaption>政协会议合影<br>程砚秋、袁雪芬、梅兰芳、周信芳</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="《游园惊梦》戏衣，2024年文物展展品" data-src="./assets/img-optimized/img-19.webp"></div>
+          <figcaption>《游园惊梦》戏衣<br>2024 年文物展展品 · 非电影剧照</figcaption>
+        </figure>
+      </div>
+      <div class="strip-cap">档案 · 从左至右：文代会、政协发言、政协合影、1960 年彩色电影——四张影像拼出一条从“回到北京”到“交给胶片”的路径。</div>
+
+      <div class="aud" data-track="2">
+        <button class="aud-btn">▶</button>
+        <div class="aud-info">
+          <b>《穆桂英挂帅》唱段</b>
+          <span>1959 年首演 · 项目收集录音 · 0′54″</span>
+        </div>
+        <div class="aud-wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="aud-tag">可播放</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c5 coda-section" id="coda-content">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>尾声</div>
+      <div class="ch-years">记忆延续</div>
+      <h2 class="ch-title">从个人记忆到城市记忆</h2>
+      <div class="ch-judge">旧居成为纪念馆，剧院以他命名。一处私人住宅，如何转化为公共记忆的场所。</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">一个人去世之后，他的住所会被怎样处理，往往比他的作品更能说明一座城市记得什么。</p>
+      <div class="prose">
+        <p>1986 年，护国寺街 9 号作为梅兰芳纪念馆对外开放。院中藏书、戏装、书画与生前用具被整理展出，书房“缀玉轩”恢复原状。2013 年，这里被列为全国重点文物保护单位。一处私人住宅由此完成了向公共记忆场所的转化。</p>
+        <p>与此同时，另外两类空间也在生成。一类是“以他命名”的新建筑：2007 年 11 月 28 日，梅兰芳大剧院在平安里西大街落成，隶属国家京剧院。它建于他身后四十余年，并非生前演出场所——这一点与故居的纪念意义不同。另一类是“旧地重开”：吉祥戏院 1993 年拆除，2021 年在王府井重新开业，旧地名获得了第二次生命。</p>
+        <p>还有一类更隐蔽的转化。青云胡同 23—29 号院近年被改造为“青云贰拾叁艺术中心”，南院正是他 1907 至 1920 年间的旧居。这里没有做成纪念馆，而是做成了一处可以喝咖啡、看展览的复合空间。旧居的当代用法，本身就是一份关于“记忆如何活下去”的答卷。</p>
+        <p>2024 年，诞辰一百三十周年文物展让戏单、戏衣、书画重新进入公众视野。这些物件从库房回到展厅，与地图上的点位、年谱上的日期重新对上——这正是数字记忆项目试图完成的工作。</p>
+      </div>
+
+      <ol class="nodes" data-coda="1"></ol>
+
+      <div class="duo">
+        <figure class="fig wide rev-up">
+          <img alt="梅兰芳纪念馆" data-src="./assets/img-optimized/img-20.webp">
+          
+          <figcaption>梅兰芳纪念馆 · 护国寺街 9 号 · 项目实地拍摄</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>现 场 · 〇</em>从私宅到纪念馆</h4>
+          <p>1986 年对外开放后，这处两进四合院按原状恢复了“缀玉轩”书房，藏书、戏装、书画与生前用具被整理展出。2013 年列为全国重点文物保护单位，参观动线基本沿用当年的居住格局。</p>
+          <p>这是一种“封存式”的保护：把房间停在某一个时刻，让后来的人走进去看。它保存得最完整，代价是这处院落不再被日常使用——也正因如此，青云胡同那种“继续被使用”的改造方式才显得不同。</p>
+        </div>
+      </div>
+
+      <div class="duo">
+        <figure class="fig wide rev-up">
+          <img alt="青云胡同23—29号院内部" data-src="./assets/img-optimized/img-21.webp">
+          
+          <figcaption>青云胡同 23—29 号院内部 · 新旧材料共生的巷道 · 北京日报</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>现 场 · 一</em>可以被走进去的旧居</h4>
+          <p>与纪念馆的“封存式保护”不同，青云胡同的改造保留了原有的院落格局与部分旧材料，同时插入新的钢结构与玻璃。走在巷道里，能看到两种时间的接缝。</p>
+          <p>这种处理方式提示了数字记忆项目的一个前提：记忆不是把过去冻结，而是让过去在当下继续被使用。</p>
+        </div>
+      </div>
+
+      <div class="duo rev">
+        <figure class="fig tall rev-up">
+          <img alt="梅兰芳大剧院大堂塑像" data-src="./assets/img-optimized/img-22.webp">
+          
+          <figcaption>梅兰芳大剧院大堂塑像 · 平安里西大街 32 号 · 2007 年落成</figcaption>
+        </figure>
+        <div class="duo-txt">
+          <h4><em>现 场 · 二</em>以他命名的建筑</h4>
+          <p>2007 年 11 月 28 日，梅兰芳大剧院在平安里西大街落成，隶属国家京剧院。它建于他身后四十余年，并不是他生前演出过的场所——这一点与故居的纪念意义不同。</p>
+          <p>但“缺场”本身也是材料：一座城市如何命名一栋新建筑，说明它愿意把谁放进自己的记忆结构里。命名是一种最省力、也最长久的纪念方式。</p>
+        </div>
+      </div>
+
+      <div class="strip plate">
+        <figure>
+          <div class="fig"><img alt="梅兰芳旧居河畔四合院" data-src="./assets/img-optimized/img-23.webp"></div>
+          <figcaption>青云胡同旧居现状<br>北京日报</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="纪念梅兰芳诞辰130周年文物展" data-src="./assets/img-optimized/img-24.webp"></div>
+          <figcaption>诞辰 130 周年文物展<br>2024 年</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="青云胡同古井说明牌" data-src="./assets/img-optimized/img-25.webp"></div>
+          <figcaption>青云胡同古井说明牌<br>旧居周边的现场标识 · 实地拍摄</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img alt="梅兰芳汉白玉半身塑像" data-src="./assets/img-optimized/img-26.webp"></div>
+          <figcaption>梅兰芳汉白玉半身塑像<br>实地拍摄</figcaption>
+        </figure>
+      </div>
+      <div class="strip-cap">档案 · 从左至右：青云胡同旧居现状、2024 年文物展、胡同古井说明牌、汉白玉塑像——四处当代物件，说明记忆如何被标识、被展出、被重新使用。</div>
+
+      <div class="sec-label">全 片 · 影像 <span>5′46″ · 1280×720 · 项目自摄剪辑</span></div>
+      <div class="vid film" data-src="./assets/video/film-public.mp4" data-poster="./assets/video/film-poster.svg">
+        <div class="film-poster">
+          <span class="fp-k">全 片 · 5′46″</span>
+          <b>梅兰芳与北京</b>
+          <span class="fp-s">时间为轴 · 空间为锚 · 档案为证</span>
+        </div>
+        <div class="vid-play">▶</div>
+        <div class="vid-cap">点击播放 · 5′46″</div>
+      </div>
+      <p class="strip-cap" style="border:0;padding-top:6px;margin-top:0">全片按“时间为轴、空间为锚、档案为证”三条线索重走一遍：从铁树斜街的院子到护国寺街 9 号，五处居所、六个戏园，串联起 1894—1961 的城市轨迹。</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="coda" style="background:var(--paper5)">
+  <div class="ch-in">
+    <div class="ch-side">
+      <div class="ch-no"><i></i>尾 声</div>
+      <div class="ch-years">一处旧居的五个时刻</div>
+    </div>
+    <div class="ch-main">
+      <p class="ch-lead">护国寺街 9 号。从私宅到国保单位，这条线比任何一部传记都更直接地说明了“记忆”如何被制度承接。</p>
+      <div class="hline">
+        <div>
+          <b>1951</b>
+          <span>迁入护国寺街 9 号，书房号“缀玉轩”。</span>
+        </div>
+        <div>
+          <b>1961</b>
+          <span>在此逝世，住宅转为家属居住。</span>
+        </div>
+        <div class="hot">
+          <b>1986</b>
+          <span>梅兰芳纪念馆对外开放，向公众展示藏书、戏装与书画。</span>
+        </div>
+        <div>
+          <b>2013</b>
+          <span>列为全国重点文物保护单位。</span>
+        </div>
+        <div>
+          <b>今天</b>
+          <span>纪念馆与人民剧场一街之隔，居所与舞台的记忆在同一条胡同里并存。</span>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:36px">
+        <p>把这条线放回地图，会发现一个有意思的重合：他的第一处居所（李铁拐斜街）在旧城西南，最后一处在旧城西北，而两处之间是整整六十七年、两次迁出与两次归来的距离。城市在扩张，他的活动半径却在晚年收缩到一条胡同之内。</p>
+        <p>这或许就是“北京记忆”最朴素的含义：一个人的空间轨迹，最终会成为一座城市自我叙述的一部分。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h5>关 于 本 专 题</h5>
+        <p>本专题为“北京记忆”数字记忆建构项目的组成模块，以时间轴为叙事主线、以历史地理为空间索引、以档案素材为证据支撑，尝试呈现梅兰芳与北京之间可核查的空间关系。</p>
+        <p>页面中的图片素材来自项目内部整理的公开出版与机构发布资料，仅用于教学与研究展示。五处故居与纪念空间的现状照片为项目实地拍摄；三段唱段录音由项目收集整理。</p>
+      </div>
+      <div>
+        <h5>主 要 资 料</h5>
+        <ul>
+          <li>梅兰芳年谱与自述回忆（许姬传等整理）</li>
+          <li>《顺天时报》1927 年“四大名旦”评选</li>
+          <li>北京日报、人民网、恭王府博物馆等公开报道与展览图</li>
+          <li>上海图书馆藏 1907 年广和茶楼戏单（国家图书馆展览图）</li>
+          <li>《百年巨匠·梅兰芳》相关影像资料</li>
+          <li>项目实地拍摄：铁树斜街、青云胡同、红星胡同、护国寺街 9 号</li>
+          <li>唱段录音三段：《天女散花》《霸王别姬》《穆桂英挂帅》</li>
+          <li>整理片《梅兰芳与北京》5′46″（项目自摄剪辑）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-foot">
+      <span>梅兰芳与北京 · 时间—空间记忆要素整合</span>
+      <span>时间页面 · 四阶段</span>
+    </div>
+  </div>
+</footer>
+  </div>
+
+  <!-- ══════════ 播放器 ══════════ -->
+<div class="player" id="player">
+  <button class="pl-btn" id="plBtn">▶</button>
+  <div class="pl-info"><b id="plTitle">—</b><span id="plSub"></span></div>
+  <div class="pl-bar"><i id="plFill"></i></div>
+  <button class="pl-close" id="plClose">✕</button>
+</div>
+<audio id="plAudio" preload="metadata"></audio>
+  <nav class="tl" id="tl" aria-label="年份导航">
+  <div class="tl-head">
+    <b id="tlName">时间·人生</b>
+    <span id="tlYears">1894 — 1961</span>
+  </div>
+  <div class="tl-track" id="tlTrack">
+    <div class="tl-base"></div>
+  </div>
+</nav>
+  <div class="toast" id="timeToast" role="status" aria-live="polite"></div>
+  <div class="lightbox" id="lightbox"><img alt="" id="lbImg"><p id="lbCap"></p></div>
+</section>
+      </div>
+
+      <nav class="year-nav" id="yearNav" aria-label="年份导航" hidden></nav>
+    </section>
+
+    <section class="view content-view about-view" id="about" aria-labelledby="aboutTitle" hidden>
+      <div class="content-wrap">
+        <header class="page-head">
+          <p class="kicker">ABOUT · PROJECT</p>
+          <h2 id="aboutTitle">关于·项目</h2>
+          <p class="page-intro">本项目以梅兰芳与北京的关系为核心，尝试把人物生平、城市空间与历史档案连接为可浏览的数字记忆。</p>
+        </header>
+
+        <div class="about-grid">
+          <article>
+            <h3>项目背景</h3>
+            <p>课程项目《梅兰芳与北京——时空交织中的城市记忆》属于“北京记忆”主题，关注京剧艺术大师梅兰芳在北京的生活、演出、交往与被纪念的过程。</p>
+          </article>
+          <article>
+            <h3>研究目的</h3>
+            <p>梳理梅兰芳与北京相关的重要事件，定位其生活、演出和纪念空间，并观察这种关系如何随时代变化。</p>
+          </article>
+          <article>
+            <h3>史料来源</h3>
+            <p>资料包括戏单、报刊、照片、音视频、研究论文、机构网页与地图模块中的地点资料。</p>
+          </article>
+          <article>
+            <h3>数字人文方法</h3>
+            <p>采用时间轴叙事、空间地图索引、档案图像对照和来源标注等方法，将人物记忆转化为可导航、可核查的数字展览。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/site.js?v=8" defer></script>
+  <script src="./assets/js/time-data.js" defer></script>
+  <script src="./assets/js/time-page.js?v=2" defer></script>
+</body>
+</html>

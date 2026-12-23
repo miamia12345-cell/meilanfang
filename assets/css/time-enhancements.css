@@ -1,0 +1,118 @@
+/* 阶段3：年份导航与事件分级增强样式 */
+
+.time-view .tl {
+  grid-template-columns: 172px minmax(0, 1fr);
+}
+
+.time-view .tl-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 96px;
+  margin: 0;
+  padding-top: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+  cursor: default;
+  scrollbar-width: thin;
+}
+
+.time-view .tl-track .tl-base { display: none; }
+
+.year-group {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 74px;
+}
+.year-group + .year-group {
+  border-left: 1px solid rgba(239, 230, 211, .14);
+}
+.year-group-label {
+  position: absolute;
+  top: -16px;
+  left: 12px;
+  color: rgba(201, 169, 97, .58);
+  font-size: 9px;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.year-node {
+  min-width: 38px;
+  height: 30px;
+  padding: 0 7px;
+  color: rgba(239, 230, 211, .6);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: .04em;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.year-node:hover {
+  color: #fffaf0;
+  border-color: rgba(182, 154, 102, .42);
+}
+.year-node.on {
+  color: #fffaf0;
+  background: rgba(117, 31, 40, .9);
+  border-color: var(--gold);
+}
+
+.time-view .nodes li.major {
+  padding-left: 18px;
+  border-left: 2px solid var(--verm);
+  background: linear-gradient(90deg, rgba(117, 31, 40, .055), transparent 62%);
+}
+.time-view .nodes li.minor {
+  padding-left: 16px;
+  border-left: 1px solid rgba(117, 31, 40, .22);
+}
+.time-view .nodes li.minor p {
+  font-size: 13px;
+  color: #5B5145;
+}
+.time-view .nodes li.major b {
+  font-size: 16px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 10px;
+  color: var(--verm);
+  border: 1px solid rgba(117, 31, 40, .42);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.map-link::after {
+  content: " ↗";
+}
+.map-link:hover {
+  color: #fff;
+  background: var(--verm);
+  border-color: var(--verm);
+}
+
+@media (max-width: 860px) {
+  .time-view .tl {
+    grid-template-columns: 96px minmax(0, 1fr);
+    height: 84px;
+  }
+  .time-view .tl-track { height: 84px; padding-top: 20px; }
+  .year-group { height: 64px; padding: 0 8px; }
+  .year-group-label { left: 8px; font-size: 8px; }
+  .year-node { min-width: 34px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-node { transition: none; }
+}

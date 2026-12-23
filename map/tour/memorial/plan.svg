@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-label="梅兰芳故居空间推演，北上南下，橙色为两处视点，绿色为有开间和进深依据的建筑。">
+<defs>
+ <pattern id="dash" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M1 0V8" stroke="#c3b89f"/></pattern>
+ <marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="none" stroke="#ad4428"/></marker>
+</defs>
+<style>
+text{font-family:'Microsoft YaHei',sans-serif;fill:#3d3930;font-size:15px;text-anchor:middle}
+.dim{font-size:13px;fill:#265d52}.type{font-size:18px;font-weight:bold}.inv{fill:white;font-size:13px}
+</style>
+<rect width="760" height="540" fill="#f8f3e6"/>
+<g fill="#efe7d4" stroke="#766e5d" stroke-width="3"><rect x="148" y="56" width="364" height="399"/></g>
+<rect x="57" y="56" width="80" height="399" fill="url(#dash)" stroke="#a6997d" stroke-dasharray="6 5"/>
+<text x="97" y="245">西跨院</text><text x="97" y="271">未建模</text>
+<g fill="#bcd3c5" stroke="#295a50" stroke-width="2">
+<rect x="261.4" y="70.1" width="137.2" height="112"/>
+<rect x="162" y="189.1" width="84" height="135.8"/>
+<rect x="414" y="189.1" width="84" height="135.8"/></g>
+<g fill="#e0ccaa" stroke="#99876d" stroke-width="1.5">
+<rect x="191" y="86" width="66" height="84"/><rect x="403" y="86" width="66" height="84"/>
+<rect x="191.4" y="381.6" width="179.2" height="66.6"/>
+<rect x="427" y="443" width="58" height="22"/>
+<rect x="302" y="336" width="56" height="21"/></g>
+<path stroke="#6d6452" stroke-width="4" d="M148 346H302M358 346H512M426 406H486"/>
+<g fill="#85964f" fill-opacity=".65"><circle cx="278" cy="211" r="15"/><circle cx="382" cy="211" r="15"/><circle cx="396" cy="386" r="14"/></g>
+<g stroke="#286456" stroke-width="1.3" fill="none"><path d="M261 58V48H399V58M162 183V178H246V183M414 183V178H498V183"/></g>
+<text x="330" y="39" class="dim">面阔 9.8 m</text>
+<text x="330" y="101" class="type">正房三间</text><text x="330" y="123" class="dim">进深 8 m</text>
+<text x="224" y="132">耳房</text><text x="436" y="132">耳房</text>
+<text x="204" y="240">西厢房</text><text x="204" y="265" class="dim">9.7 × 6 m</text>
+<text x="456" y="240">东厢房</text><text x="456" y="265" class="dim">9.7 × 6 m</text>
+<text x="330" y="256" class="type">正院</text>
+<text x="281" y="420">倒座房</text><text x="456" y="430">影壁</text>
+<text x="456" y="459">大门</text><text x="330" y="352">二门</text>
+<path d="M57 478H526V519H57Z" fill="#d7d1c5"/><text x="285" y="504">护 国 寺 街</text>
+<g fill="none" stroke="#ad4428" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#end)">
+<path d="M456 495V468"/><path d="M437 441L399 417 378 368 330 367V357"/><path d="M330 335V330"/><path d="M330 300V273L353 238V201L330 175"/></g>
+<g fill="#ad4428"><circle cx="330" cy="315" r="13"/><circle cx="330" cy="163" r="13"/></g><text x="330" y="168" class="inv">2</text><text x="330" y="320" class="inv">1</text>
+<text x="644" y="43">北</text><path d="M644 52L633 89 644 80 655 89Z" fill="#26574b"/>
+<text x="633" y="140" class="type">视点与动线</text>
+<g transform="translate(641 184)"><text>1　正院望向北房</text><text y="29">2　会客厅看圆桌</text>
+<path d="M-88 52H88" stroke="#baad94"/>
+<rect x="-88" y="78" width="16" height="16" fill="#bcd3c5" stroke="#295a50"/><text x="15" y="91">有长宽资料</text>
+<rect x="-88" y="114" width="16" height="16" fill="#e0ccaa" stroke="#99876d"/><text x="15" y="127">推定的建筑</text>
+<path d="M-90 161H-59" stroke="#ad4428" stroke-width="2" stroke-dasharray="5 3"/><text x="21" y="166">体验顺序</text>
+<text y="226">所有间距为推定</text><text y="251">局部构件已简化</text><text y="276">仅供设计推演</text>
+</g></svg>

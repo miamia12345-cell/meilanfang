@@ -1,0 +1,103 @@
+:root {
+  --site-nav-height: 64px;
+  --site-ink: #191817;
+  --site-paper: #FBF7EF;
+  --site-gold: #B69A66;
+  --site-verm: #751F28;
+}
+
+body.with-site-nav .site-shell { padding-top: var(--site-nav-height); }
+
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2000;
+  height: var(--site-nav-height);
+  background: rgba(25, 24, 23, .95);
+  border-bottom: 1px solid rgba(182, 154, 102, .42);
+  backdrop-filter: blur(8px);
+}
+.nav-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-brand {
+  color: var(--site-paper);
+  text-decoration: none;
+  font-family: "Songti SC", "STSong", SimSun, serif;
+  font-size: 19px;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.nav-brand::before {
+  content: "梅";
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 12px;
+  border: 1px solid var(--site-gold);
+  border-radius: 50%;
+  color: var(--site-gold);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 46px);
+  height: 100%;
+}
+.nav-links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 4px;
+  color: rgba(251, 247, 239, .78);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: .16em;
+}
+.nav-links a:hover { color: #D8C69B; }
+.nav-links a.active { color: var(--site-gold); }
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--site-gold);
+}
+.nav-links a:focus-visible,
+.nav-brand:focus-visible {
+  outline: 3px solid var(--site-gold);
+  outline-offset: 3px;
+}
+
+body.with-site-nav .filter,
+body.with-site-nav .small-button,
+body.with-site-nav .map-jump,
+body.with-site-nav .copy-button {
+  border-radius: 2px;
+  letter-spacing: .06em;
+  font-family: "Songti SC", "STSong", SimSun, serif;
+}
+
+@media (max-width: 650px) {
+  .nav-brand { font-size: 16px; letter-spacing: .08em; }
+  .nav-brand::before { width: 26px; height: 26px; margin-right: 8px; font-size: 14px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a { transition: none; }
+}
