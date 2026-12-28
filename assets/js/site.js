@@ -8,6 +8,7 @@
   const HOME_BGM_SRC = '';
 
   const homeView = document.getElementById('home');
+  const portalView = document.getElementById('portal');
   const stagesView = document.getElementById('stages');
   const timeView = document.getElementById('time');
   const aboutView = document.getElementById('about');
@@ -58,28 +59,32 @@
 
   function applyView() {
     const hash = window.location.hash || '#home';
+    const isPortal = hash === '#portal';
     const isStages = hash === '#stages';
     const isTime = hash === '#time';
-    const view = isTime ? timeView : hash === '#about' ? aboutView : isStages ? stagesView : homeView;
+    const view = isTime ? timeView : hash === '#about' ? aboutView : isStages ? stagesView : isPortal ? portalView : homeView;
     const isHome = view === homeView;
 
-    [homeView, stagesView, timeView, aboutView].forEach(section => {
+    [homeView, portalView, stagesView, timeView, aboutView].forEach(section => {
       if (section) section.hidden = section !== view;
     });
 
     document.body.classList.toggle('is-home', isHome);
     document.body.classList.toggle('is-content', !isHome);
+    document.body.classList.toggle('is-portal', isPortal);
     document.body.classList.toggle('is-stages', isStages);
     document.body.classList.toggle('is-time', isTime);
     if (siteNav) siteNav.hidden = isHome;
 
-    const current = isHome ? '' : (isTime || isStages) ? 'time' : 'about';
+    const current = isHome || isPortal ? '' : (isTime || isStages) ? 'time' : 'about';
     document.querySelectorAll('.nav-links a[data-nav]').forEach(link => {
       link.classList.toggle('active', link.dataset.nav === current);
     });
 
     if (isHome) {
       document.title = '梅兰芳与北京｜时空交织中的城市记忆';
+    } else if (isPortal) {
+      document.title = '一生一城｜梅兰芳与北京';
     } else if (isStages) {
       document.title = '时间·五段｜梅兰芳与北京';
     } else if (isTime) {
@@ -159,7 +164,7 @@
 
   if (enterButton) {
     enterButton.addEventListener('click', () => {
-      window.location.hash = '#stages';
+      window.location.hash = '#portal';
       applyView();
     });
   }

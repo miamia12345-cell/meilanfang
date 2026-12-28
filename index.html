@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./assets/css/time-page.css?v=2">
   <link rel="stylesheet" href="./assets/css/time-enhancements.css">
   <link rel="stylesheet" href="./assets/css/stages.css?v=3">
+  <link rel="stylesheet" href="./assets/css/portal.css?v=1">
 </head>
 <body class="is-home">
   <header class="site-nav" id="siteNav" hidden>
@@ -63,6 +64,36 @@
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="view content-view portal-view" id="portal" aria-labelledby="portalTitle" hidden>
+      <div class="portal-inner">
+        <p class="portal-kicker">一生一城 · 三条读法</p>
+        <h2 class="portal-lead" id="portalTitle">梅兰芳的一生与一座城，可以从三个入口读起——顺着年岁、沿着街巷，或走进戏楼。任选一径，皆是同一段记忆。</h2>
+        <div class="portal-grid">
+          <a class="portal-card" href="#stages" data-portal="time">
+            <span class="portal-no">经</span>
+            <span class="portal-title">以年为经</span>
+            <span class="portal-sub">岁月入戏</span>
+            <span class="portal-desc">顺着年岁，读他的一生。</span>
+            <span class="portal-go">步入时间 →</span>
+          </a>
+          <a class="portal-card" href="./map/index.html" data-portal="space">
+            <span class="portal-no">纬</span>
+            <span class="portal-title">以城为纬</span>
+            <span class="portal-sub">街巷寻踪</span>
+            <span class="portal-desc">沿着北京街巷，重访他的足迹。</span>
+            <span class="portal-go">步入空间 →</span>
+          </a>
+          <a class="portal-card" href="./map/index.html?tour=guanghelou" data-portal="roam">
+            <span class="portal-no">境</span>
+            <span class="portal-title">以身入景</span>
+            <span class="portal-sub">登台入戏</span>
+            <span class="portal-desc">走进戏楼，站在当年的台口。</span>
+            <span class="portal-go">开启漫游 →</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="view content-view stages-view" id="stages" aria-labelledby="stagesTitle" hidden>
@@ -672,7 +703,7 @@
     </section>
   </main>
 
-  <script src="./assets/js/site.js?v=8" defer></script>
+  <script src="./assets/js/site.js?v=9" defer></script>
   <script src="./assets/js/time-data.js" defer></script>
   <script src="./assets/js/time-page.js?v=2" defer></script>
 </body>
