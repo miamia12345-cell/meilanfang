@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271e18">
+  <meta name="description" content="一生一城 · 全景漫游：广和楼 · 吉祥园 · 梅兰芳故居">
+  <title>一生一城 · 全景漫游｜梅兰芳与北京</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/journey.css">
+  <script>
+    try {
+      if (!/[?&]tour=/.test(location.search)) {
+        history.replaceState(null, '', location.pathname + '?tour=guanghelou' + location.hash);
+      }
+    } catch (e) {}
+  </script>
+  <script src="./data/places.js" defer></script>
+  <script defer src="./js/journey.js"></script>
+</head>
+<body class="in-tour" style="margin:0;background:#271e18;color:#f8e9cd;font:15px/1.8 'Songti SC',SimSun,serif">
+  <p style="padding:40px;text-align:center"><a href="./index.html" style="color:#ffd68f">返回空间地图</a> · <a href="../index.html#portal" style="color:#ffd68f">返回首页入口</a></p>
+  <script>
+    document.addEventListener('close', function (e) {
+      if (e.target.id !== 'journey') return;
+      if (document.referrer && document.referrer.indexOf(location.origin) === 0) {
+        history.back();
+      } else {
+        location.replace('./index.html');
+      }
+    }, true);
+  </script>
+</body>
+</html>
