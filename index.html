@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/css/site.css?v=4">
   <link rel="stylesheet" href="./assets/css/time-page.css?v=2">
   <link rel="stylesheet" href="./assets/css/time-enhancements.css">
-  <link rel="stylesheet" href="./assets/css/stages.css?v=3">
+  <link rel="stylesheet" href="./assets/css/stages.css?v=9">
   <link rel="stylesheet" href="./assets/css/portal.css?v=1">
 </head>
 <body class="is-home">
@@ -97,50 +97,128 @@
       </div>
     </section>
 
-    <section class="view content-view stages-view" id="stages" aria-labelledby="stagesTitle" hidden>
+     <section class="view content-view stages-view" id="stages" aria-labelledby="stagesTitle" hidden>
       <div class="stages-inner">
+        <p class="stages-kicker">时间 · 五段行迹</p>
         <h2 class="stages-lead" id="stagesTitle">一个人的一生，可以被写成一部艺术史，也可以被还原成一张城市地图。下面五段按时间排开，每一段都落在北京城里几处具体的街巷与戏楼——点开一段，从那一年的那座戏楼读起。</h2>
-        <div class="stage-grid">
-          <button class="stage-card" type="button" data-stage="0">
-            <span class="stage-no">壹</span>
-            <span class="stage-years">1894 — 1912</span>
-            <span class="stage-title">生与启蒙</span>
-            <span class="stage-desc">从祖宅的一方院落，到广和楼第一次亮起的灯。</span>
-            <span class="stage-route">李铁拐斜街 → 百顺胡同 → 前门外肉市街</span>
-            <span class="stage-count"><strong>4</strong> 个时间节点</span>
-          </button>
-          <button class="stage-card" type="button" data-stage="1">
-            <span class="stage-no">贰</span>
-            <span class="stage-years">1913 — 1932</span>
-            <span class="stage-title">成名与革新</span>
-            <span class="stage-desc">吉祥园的新戏、开明戏院的国际访客、无量大人胡同的客厅。</span>
-            <span class="stage-route">金鱼胡同 → 珠市口 → 粮食店街 → 无量大人胡同</span>
-            <span class="stage-count"><strong>17</strong> 个时间节点</span>
-          </button>
-          <button class="stage-card" type="button" data-stage="2">
-            <span class="stage-no">叁</span>
-            <span class="stage-years">1932 — 1949</span>
-            <span class="stage-title">离京与坚守</span>
-            <span class="stage-desc">城外的十七年。空间离开了北京，记忆仍在延续。</span>
-            <span class="stage-route">无量大人胡同宅第空置 · 辗转上海、香港</span>
-            <span class="stage-count"><strong>5</strong> 个时间节点</span>
-          </button>
-          <button class="stage-card" type="button" data-stage="3">
-            <span class="stage-no">肆</span>
-            <span class="stage-years">1949 — 1961</span>
-            <span class="stage-title">归京与最后十年</span>
-            <span class="stage-desc">回到护国寺街 9 号。居所与人民剧场相距一百五十米。</span>
-            <span class="stage-route">护国寺街 9 号 ⇌ 护国寺街 74 号</span>
-            <span class="stage-count"><strong>10</strong> 个时间节点</span>
-          </button>
-          <button class="stage-card" type="button" data-stage="4">
-            <span class="stage-no">伍</span>
-            <span class="stage-years">1961 — 今</span>
-            <span class="stage-title">记忆延续</span>
-            <span class="stage-desc">旧居成为纪念馆，剧院以他命名。</span>
-            <span class="stage-route">护国寺街 · 青云胡同 → 平安里西大街</span>
-            <span class="stage-count"><strong>6</strong> 个时间节点</span>
-          </button>
+        <div class="journey" aria-label="梅兰芳人生行迹：五段章节沿溪流展开">
+          <!-- 层叠宣纸页，营造记忆手账的沉浸意境 -->
+          <svg class="journey-papers" viewBox="0 0 1200 740" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,205 Q150,167 300,203 T600,193 T900,207 T1200,184 L1200,740 L0,740 Z" fill="#E1D0B6" opacity=".24"/>
+            <path d="M0,319 Q160,281 320,317 T640,305 T960,320 T1200,296 L1200,740 L0,740 Z" fill="#E6CDC8" opacity=".24"/>
+            <path d="M0,434 Q170,398 340,432 T680,420 T1020,436 T1200,414 L1200,740 L0,740 Z" fill="#D2DEDA" opacity=".24"/>
+            <path d="M0,546 Q180,511 360,543 T720,533 T1080,548 T1200,527 L1200,740 L0,740 Z" fill="#FBF7EF" opacity=".52"/>
+            <g fill="none" stroke="rgba(182,154,102,.22)" stroke-width="1">
+              <path d="M0,205 Q150,167 300,203 T600,193 T900,207 T1200,184"/>
+              <path d="M0,319 Q160,281 320,317 T640,305 T960,320 T1200,296"/>
+              <path d="M0,434 Q170,398 340,432 T680,420 T1020,436 T1200,414"/>
+            </g>
+          </svg>
+
+          <span class="journey-meta file"><strong>FILED UNDER · 梅兰芳</strong>1894 — 1961 / 五段行迹</span>
+          <span class="journey-meta inscribe">一纸行迹 · 半生风华</span>
+
+          <svg class="journey-curve" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="journeyStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#B69A66"/>
+                <stop offset="0.5" stop-color="#751F28"/>
+                <stop offset="1" stop-color="#B69A66"/>
+              </linearGradient>
+              <path id="streamPath" d="M 0 414.4 C 20 415.6, 80 430.4, 120 421.8 C 160 413.2, 200 382.3, 240 362.6 C 280 342.9, 320 302.2, 360 303.4 C 400 304.6, 440 346.6, 480 370 C 520 393.4, 560 442.8, 600 444 C 640 445.2, 680 399.6, 720 377.4 C 760 355.2, 800 313.3, 840 310.8 C 880 308.3, 920 345.3, 960 362.6 C 1000 379.9, 1040 408.2, 1080 414.4 C 1120 420.6, 1180 402.1, 1200 399.6"/>
+            </defs>
+            <!-- 溪流的水纹伴行与涟漪 -->
+            <use href="#streamPath" transform="translate(0, 11)" fill="none" stroke="rgba(182, 154, 102, .28)" stroke-width="1" stroke-dasharray="2 10" stroke-linecap="round" class="journey-trace"/>
+            <use href="#streamPath" transform="translate(0, -9)" fill="none" stroke="rgba(117, 31, 40, .10)" stroke-width="1" class="journey-trace"/>
+            <use class="journey-glow" href="#streamPath" pathLength="1" fill="none" stroke="rgba(182, 154, 102, .24)" stroke-width="7" stroke-linecap="round"/>
+            <use class="journey-main" href="#streamPath" pathLength="1" fill="none" stroke="url(#journeyStroke)" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="journey-ripple" fill="none" stroke="rgba(182, 154, 102, .45)" stroke-width="1" stroke-linecap="round">
+              <path d="M 196 388 q 10 -5 20 0"/>
+              <path d="M 452 358 q 10 -5 20 0"/>
+              <path d="M 668 404 q 10 -5 20 0"/>
+              <path d="M 930 348 q 10 -5 20 0"/>
+              <path d="M 1136 412 q 10 -5 20 0"/>
+            </g>
+            <circle class="journey-cap" cx="4" cy="414" r="3.5" fill="#B69A66"/>
+            <circle class="journey-cap" cx="1196" cy="400" r="3.5" fill="#B69A66"/>
+          </svg>
+          <span class="journey-label start">1894 · 起</span>
+          <span class="journey-label end">今 · 续</span>
+
+          <div class="stage-stop is-up style-portrait style-tape-l" style="--x:10%; --y:57%; --rot:-3deg; --dot-delay:.38s; --card-delay:.52s;">
+            <span class="stage-dot" aria-hidden="true"><i>壹</i></span>
+            <span class="stage-stem" aria-hidden="true"></span>
+            <button class="stage-card" type="button" data-stage="0">
+              <span class="stage-photo"><img src="./assets/stages/stage-1.webp" alt="梅兰芳与吴菱仙合影"></span>
+              <span class="stage-note">壹 · 生与启蒙</span>
+              <span class="stage-body">
+                <span class="stage-years">1894 — 1912</span>
+                <span class="stage-desc">从祖宅的一方院落，到广和楼第一次亮起的灯。</span>
+                <span class="stage-route">李铁拐斜街 → 百顺胡同 → 前门外肉市街</span>
+                <span class="stage-count"><strong>4</strong> 个时间节点</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stage-stop is-down style-film style-portrait style-tape-r" style="--x:30%; --y:41%; --rot:2.5deg; --dot-delay:.78s; --card-delay:.92s;">
+            <span class="stage-dot" aria-hidden="true"><i>贰</i></span>
+            <span class="stage-stem" aria-hidden="true"></span>
+            <button class="stage-card" type="button" data-stage="1">
+              <span class="stage-photo"><img src="./assets/stages/stage-2.webp" alt="《天女散花》，梅兰芳饰天女"></span>
+              <span class="stage-note">贰 · 成名与革新</span>
+              <span class="stage-body">
+                <span class="stage-years">1913 — 1932</span>
+                <span class="stage-desc">吉祥园的新戏、开明戏院的国际访客、无量大人胡同的客厅。</span>
+                <span class="stage-route">金鱼胡同 → 珠市口 → 粮食店街 → 无量大人胡同</span>
+                <span class="stage-count"><strong>17</strong> 个时间节点</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stage-stop is-up style-portrait style-tape-r" style="--x:50%; --y:60%; --rot:-2deg; --dot-delay:1.18s; --card-delay:1.32s;">
+            <span class="stage-dot" aria-hidden="true"><i>叁</i></span>
+            <span class="stage-stem" aria-hidden="true"></span>
+            <button class="stage-card" type="button" data-stage="2">
+              <span class="stage-photo"><img src="./assets/stages/stage-3.webp" alt="梅兰芳蓄须明志照"></span>
+              <span class="stage-note">叁 · 离京与坚守</span>
+              <span class="stage-body">
+                <span class="stage-years">1932 — 1949</span>
+                <span class="stage-desc">城外的十七年。空间离开了北京，记忆仍在延续。</span>
+                <span class="stage-route">无量大人胡同宅第空置 · 辗转上海、香港</span>
+                <span class="stage-count"><strong>5</strong> 个时间节点</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stage-stop is-down style-ticket style-tape-l" style="--x:70%; --y:42%; --rot:3deg; --dot-delay:1.58s; --card-delay:1.72s;">
+            <span class="stage-dot" aria-hidden="true"><i>肆</i></span>
+            <span class="stage-stem" aria-hidden="true"></span>
+            <button class="stage-card" type="button" data-stage="3">
+              <span class="stage-photo"><img src="./assets/stages/stage-4.webp" alt="1949年7月梅兰芳在文代会"></span>
+              <span class="stage-note">肆 · 归京与最后十年</span>
+              <span class="stage-body">
+                <span class="stage-years">1949 — 1961</span>
+                <span class="stage-desc">回到护国寺街 9 号。居所与人民剧场相距一百五十米。</span>
+                <span class="stage-route">护国寺街 9 号 ⇌ 护国寺街 74 号</span>
+                <span class="stage-count"><strong>10</strong> 个时间节点</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stage-stop is-up style-tape-t" style="--x:90%; --y:56%; --rot:-1.5deg; --dot-delay:1.98s; --card-delay:2.12s;">
+            <span class="stage-dot" aria-hidden="true"><i>伍</i></span>
+            <span class="stage-stem" aria-hidden="true"></span>
+            <button class="stage-card" type="button" data-stage="4">
+              <span class="stage-photo"><img src="./assets/stages/stage-5.webp" alt="梅兰芳纪念馆"></span>
+              <span class="stage-note">伍 · 记忆延续</span>
+              <span class="stage-body">
+                <span class="stage-years">1961 — 今</span>
+                <span class="stage-desc">旧居成为纪念馆，剧院以他命名。</span>
+                <span class="stage-route">护国寺街 · 青云胡同 → 平安里西大街</span>
+                <span class="stage-count"><strong>6</strong> 个时间节点</span>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
