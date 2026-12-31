@@ -1,5 +1,5 @@
 // Unit: metre. East = +X, south = +Z. A fixed seed keeps views consistent.
-function buildResidence(T,redraw) {
+function buildResidence(T,redraw,layout) {
  const world=new T.Scene(), V=T.Vector3, PI=Math.PI;
  let seed=1904;
  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -159,7 +159,7 @@ function buildResidence(T,redraw) {
     }
    }
    box(jade,0,3.16,0,3.64,.64,1.16);box(red,0,2.86,0,3.64,.1,1.24);
-   if(entry)gatePanel();
+   if(entry && !layout)gatePanel();
    else box(teal,0,3.16,.6,2.8,.36,.06);
    roof(4.45,2.85,3.55,.69)
   });
@@ -187,6 +187,9 @@ function buildResidence(T,redraw) {
    round('#a6a18b',0,.08,0,.75*s,.16);round('#665641',0,.17,0,.66*s,.025);
   })
  }
+ if(layout){
+  layout({box,round,roof,at,wall,facade,gate,tree,pot,rand});
+ }else{
  // Plan dimensions from Xicheng district. Setbacks, heights, lane and auxiliary rooms are approximations.
  box('#4d3021',0,-.53,.85,28,.8,33.7);box('#ab9266',0,-.35,.85,28.08,.09,33.78);
  box('#96724e',0,-.105,.85,28,.2,33.7);
@@ -209,14 +212,17 @@ function buildResidence(T,redraw) {
  box('#beae93',9,1.46,10.99,.7,.7,.06,0,PI/4);
  at(-3.5,0,11.28,PI,()=>facade(12.8,4.76,3.69,5));
  tree(4.72,8.76,.86);tree(-10.9,8.4,.74);tree(-10.96,-10.22,.81);tree(-7.44,15.3,.77);tree(11.35,-10.14,.7);
+ }
  function pot(x,z){
    round('#71412d',x,.32,z,.32,.62);round('#a6643f',x,.59,z,.38,.1);
    for(let i=0;i<21;i++){
     let t=i*2.39,r=rand()*.41;shape(sphere,i%2?'#567442':'#748440',x+Math.cos(t)*r,.74+rand()*.54,z+Math.sin(t)*r,.14,.27,.13,rand(),t);
    }
  }
+ if(!layout){
  for(let s of [-1,1]){pot(s*2.25,-4.61);pot(s*5.48,2.66);pot(s*2.54,5.95)}
  for(let i=0;i<150;i++)shape(sphere,i%2?'#b79043':'#94834a',(rand()-.5)*11,.034,(rand()-.5)*10,.078,.01,.041,0,0,rand()*6);
+ }
  const shadowCanvas=document.createElement('canvas');
  shadowCanvas.width=shadowCanvas.height=128;
  const shadowCtx=shadowCanvas.getContext('2d'),grad=shadowCtx.createRadialGradient(64,64,0,64,64,64);
@@ -229,8 +235,11 @@ function buildResidence(T,redraw) {
  }
 
  // Soft contact shadows surround the walls and trees.
+ if(layout)layout.shadows(under);
+ else{
  under(0,-9.4,27,13);under(-3.5,11.3,20,9);under(0,6.36,28,3);under(0,14.2,28,4);
  for(let s of [-1,1]){under(s*9,0,10,17);under(s*3.72,-3.27,6,5);under(s*13,0,2,31)}
+ }
  const cv=document.createElement('canvas');cv.width=cv.height=256;
  const ctx=cv.getContext('2d');
  for(let i=0;i<340;i++){

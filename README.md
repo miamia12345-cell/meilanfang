@@ -385,10 +385,10 @@ assets/audio/穆桂英挂帅.m4a
 地图音频位于：
 
 ```text
-map/assets/muguaying-audio.m4a
+map/assets/muguaying-fabing.m4a
 ```
 
-它在 `map/data/places.json` 的 `renmin` 地点 `media` 数组中引用。该音频来自 2023 年音配像节目，不可标注为 1959 年首演现场录音。
+它在 `map/data/places.json` 的 `renmin` 地点 `media` 数组中引用。该音频为《穆桂英挂帅》末场《发兵》选段（25 分 38 秒），来自 2023 年音配像节目，不可标注为 1959 年首演现场录音。
 
 ---
 

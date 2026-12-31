@@ -33,7 +33,7 @@
 | `assets/meitheatre-lobby.png` | 梅兰芳大剧院大厅；[北京旅游网](https://www.visitbeijing.com.cn/article/48QxiZybQiC) |
 | `assets/meitheatre-now.webp` | 梅兰芳大剧院大厅壁画；[北京旅游网](https://www.visitbeijing.com.cn/article/48QxiZybQiC) |
 | `assets/meitheatre-statue.webp` | 梅兰芳大剧院大厅中的梅兰芳塑像；[北京旅游网](https://www.visitbeijing.com.cn/article/48QxiZybQiC) |
-| `assets/muguaying-audio.m4a` | 从[央视 2023 年《穆桂英挂帅》音配像节目](https://tv.cctv.com/2023/05/08/VIDEytZDDlkPS8EEnDR5qEa0230508.shtml)提取；梅兰芳录音、梅葆玖配像；非首演现场记录 |
+| `assets/muguaying-fabing.m4a` | 从[央视 2023 年《穆桂英挂帅》音配像节目](https://tv.cctv.com/2023/05/08/VIDEytZDDlkPS8EEnDR5qEa0230508.shtml)截取末场《发兵》（02:04:12.30 至 02:29:50.10）；梅兰芳录音、梅葆玖配像；非首演现场记录 |
 | `assets/beijing-local.svg` | 北京中心城区本地街道地图；道路、建筑、公园、水体数据来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，采用 ODbL 许可，衍生地理数据见 `data/osm-derived.geojson` |
 
 地图街道瓦片在线取自 OpenStreetMap，本地底图来自 OpenStreetMap 原始地理数据；两者均在地图控件中署名。Leaflet 1.9.4 的许可见 `vendor/leaflet-LICENSE.txt`。

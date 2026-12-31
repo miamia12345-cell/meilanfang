@@ -412,7 +412,7 @@ function archive(i){
  show(`<div class="book"><figure><a href="assets/${img}" target="_blank" rel="noopener"><img src="assets/${img}" alt="${caption}"></a><figcaption>${caption}</figcaption></figure>
  <section aria-live="polite"><small>吉祥园影录　0${i+1} / 0${pages.length}</small>
  <h2 id="title">${title}</h2><p>${body}</p><div class="buttons">
- <button class="prev" ${i?'':'disabled'}>上一页</button><button class="primary">${last?'前往故居':'下一页'}</button></div></section></div>`);
+ <button class="prev" ${i?'':'disabled'}>上一页</button><button class="primary">${last?'前往真光剧场':'下一页'}</button></div></section></div>`);
  $('.prev').onclick=()=>archive(i-1);
  $('.primary').onclick=()=>{if(last){modal.close();finishStation()}else archive(i+1)};
  $('.primary').focus({preventScroll:true});

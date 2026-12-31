@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>人民剧场 · 一生一城</title>
+<link rel="stylesheet" href="../memorial/style.css">
+<style>
+body:not(.model):not(.cover) #toggle{color:#fff4df;background:#291b15aa;border-color:#fff3cf99}
+dialog .prev:hover{color:#872f1f}
+@media(max-width:800px){#plume span{display:block}}
+audio{pointer-events:auto;width:min(100%,330px);height:36px;margin-top:10px}
+#copy .buttons{flex-wrap:wrap}
+#error a{pointer-events:auto;color:white}
+#plume span{top:calc(100% + 6px);bottom:auto}
+#copy{filter:drop-shadow(0 1px 3px #210f0659)}
+.model #copy,.cover #copy{filter:none}
+@media(max-height:530px){audio{height:30px}#copy:has(audio:not([hidden])) #story{font-size:12px}.buttons{gap:3px}#next,#toggle{font-size:13px;padding:0 8px}}
+
+.photo{width:min(100%,36vh,320px);position:relative;margin:auto;cursor:crosshair}
+.book .photo img{width:100%;height:auto;display:block}
+.photo i{position:absolute;border:2px solid #ffd689;box-shadow:0 0 0 2px #653205aa;border-radius:50%;pointer-events:none}
+.book figure{transform:none}
+@media(max-width:800px){.photo{width:min(100%,23vh)}}
+
+#repeat{pointer-events:auto;color:#fff3ce;background:#29170bbd;border:1px solid #ffe9b470;padding:5px 10px;font-size:14px;border-radius:3px;margin-top:6px}
+#copy:has(audio:not([hidden])) .buttons{margin-top:9px}
+@media(max-height:530px){#copy:has(audio:not([hidden])) #story{display:none}}
+</style>
+</head>
+<body class="cover">
+<main id="tour">
+  <div id="view" aria-label="拖动查看全景，滚轮或双指缩放">
+    <div id="still"><img src="assets/gate.webp" alt="人民剧场微缩外景艺术复原"></div>
+  </div>
+  <div class="shade"></div>
+  <header>
+    <div class="brand"><b>梅</b>一生一城</div>
+    <nav aria-label="漫游地点"><button data-id="0">剧场</button><i></i><button data-id="1">后台</button><i></i><button data-id="2">观众席</button></nav>
+    <div class="actions">
+      <button id="ref"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15" cy="9" r="2"/><path d="m3 17 6-6 6 6 3-3 3 3"/></svg>实景对照</button>
+      <button id="clean" aria-label="隐藏导览" aria-pressed="false" title="隐藏导览"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/><path class="slash" d="M3 3L21 21"/></svg></button>
+      <button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+  </header>
+  <div id="copy" aria-live="polite">
+    <div id="kicker"></div><h1></h1><p id="story"></p>
+    <audio hidden controls preload="none" aria-label="穆桂英挂帅末场发兵录音" src="../../assets/muguaying-fabing.m4a"></audio><button id="repeat" hidden>标记起点</button><div id="error" role="status"></div><div class="buttons"><button id="next"></button><button id="toggle">正面查看</button></div>
+  </div>
+  <button class="spot" id="door"><em></em><span>走进后台</span></button>
+  <button class="spot" id="flags"><em></em><span>找靠旗</span></button>
+  <button class="spot" id="plume"><em></em><span>看翎子</span></button>
+  <aside>
+    <button title="放大" aria-label="放大" id="plus"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+    <button title="缩小" aria-label="缩小" id="minus"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+    <button title="回到初始视角" aria-label="回到初始视角" id="reset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+  </aside>
+  <footer><button id="plan"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6 2V5"/></svg>剧场年表</button><span id="hint"></span><small id="mark"></small></footer>
+  <div id="curtain"></div>
+</main>
+<dialog id="modal" aria-labelledby="title"><button id="close" aria-label="关闭">×</button><article></article></dialog>
+<script src="../vendor/three.min.js"></script>
+<script src="assets/textures.js"></script>
+<script src="theatre.js"></script>
+<script src="tour.js"></script>
+<script src="../bridge.js"></script></body></html>

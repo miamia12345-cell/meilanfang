@@ -267,7 +267,7 @@ function album(i){
  show(`<div class="book"><figure><img src="assets/${img}" alt="${caption}"><figcaption>${caption}</figcaption></figure>
  <section aria-live="polite"><small>漫游相册　0${i+1} / 0${pages.length}</small>
  <h2 id="title">${title}</h2><p>${body}</p><div class="buttons">
- <button class="prev" ${i?'':'disabled'}>上一页</button><button class="primary">${last?'合上相册 · 尾声':'下一页'}</button></div></section></div>`);
+ <button class="prev" ${i?'':'disabled'}>上一页</button><button class="primary">${last?'前往人民剧场':'下一页'}</button></div></section></div>`);
  $('.prev').onclick=()=>album(i-1);
  $('.primary').onclick=()=>{if(last){modal.close();finishStation()}else album(i+1)};
  $('.primary').focus({preventScroll:true});

@@ -8,7 +8,7 @@
   const safeExternal = (url) => /^https?:\/\//i.test(url || '') ? url : '#';
   const safeLocal = (path) => /^assets\/[a-z0-9._-]+$/i.test(path || '') ? './' + path : '';
   const sorted = [...places].sort((a, b) => (a.orderYear ?? 9999) - (b.orderYear ?? 9999) || a.name.localeCompare(b.name, 'zh'));
-  const immersive = new Set(['guanghelou','jixiangyuan','memorial']);
+  const immersive = new Set(['guanghelou','qingyun','jixiangyuan','zhenguang','kaiming','zhonghe','memorial','renmin','meitheatre']);
   const byId = new Map(places.map((place) => [place.id, place]));
 
   function visiblePlaces() {

@@ -9,7 +9,7 @@ const scenes=[
  ['台下 · 长凳与茶桌','一纸戏单','茶碗旁放着一张广和茶楼的旧戏单。低头看看，能找到这座戏园的名字吗？','低头看戏单'],
  ['台上 · 红柱旁','第一次登台','那天，梅兰芳在《长生殿·鹊桥密誓》中饰演织女。站到台柱旁，眼前的桌椅忽然变成了观众席。','鸣锣开场'],
  ['池座 · 1907 年','三年之后','这是上海图书馆收藏的 1907 年戏单，比梅兰芳初登台晚了三年。点纸面查看原件照片。','走到台柱旁'],
- ['台上 · 回望','从台下到台上','再看一眼刚才坐过的茶桌。从这座戏台出发，梅兰芳后来又在王府井的吉祥园演出了《嫦娥奔月》。','前往吉祥园']
+ ['台上 · 回望','从台下到台上','再看一眼刚才坐过的茶桌。离开广和楼，沿街走进青年梅兰芳生活过的青云胡同。','前往青云胡同']
 ];
 let cut=false;
 const localFile=path=>window.tourFiles?.[path]||path;
@@ -158,6 +158,7 @@ function render(time){
  if(part===2)project(1,.213,.472);
 }
 function ui(){
+ theatreSound.scene(part,cut);
  document.body.classList.toggle('cover',!stage&&!model);
  document.body.classList.toggle('model',model);
  const flat=!renderer||(!stage&&!model);
@@ -198,10 +199,11 @@ special.onclick=()=>{
  else if(part===3)showBill();else if(part===2)room(4);else gong();
 };
 // Short synthetic metal strike, played only by an explicit action.
-let sound,previousHit;
+let previousHit;
 async function gong(){
  try{
-  sound??=new AudioContext();
+  const strike=theatreSound.strike();if(!strike)return;
+  const sound=strike.context;
   if(sound.state==='suspended')await sound.resume();
   const now=sound.currentTime;
   if(previousHit!==undefined&&now-previousHit<.55)return;
@@ -212,7 +214,7 @@ async function gong(){
    o.frequency.exponentialRampToValueAtTime(f,now+.29);
    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(v,now+.006);
    g.gain.exponentialRampToValueAtTime(.0001,now+d);
-   o.connect(g).connect(sound.destination);o.start(now);o.stop(now+d+.01);
+   o.connect(g).connect(strike.output);o.start(now);o.stop(now+d+.01);
   }
  }catch{$('#kicker').textContent='台口 · 当前设备无法播放锣声'}
 }
@@ -299,6 +301,7 @@ $('#ref').onclick=()=>show(`<h2 id="title">广和楼的台柱</h2><div class="pa
 <p>灰瓦、红柱、两侧游廊参考复建照片。1904 年的屋顶、座席、布景与空间尺度尚无法核实。这里选用仙鹤图案作舞台装饰。</p>
 <p><a href="https://www.visitbeijing.com.cn/article/47QkKX45aoQ" target="_blank" rel="noopener">复建照片出处</a>　<a href="https://cflac.org.cn/rwsy/wysmr/zgysmr/201305/t20130513_189376.html" target="_blank" rel="noopener">中国文艺网 · 梅兰芳年谱</a></p>`);
 function showBill(){
+ theatreSound.paper();
  show(`<div class="book"><figure><div class="ticket"><img src="assets/guanghelou-playbill.webp" alt="1907 年广和茶楼戏单"><i hidden></i></div><figcaption>1907 年 5 月 21 日 · 上海图书馆藏</figcaption></figure>
  <section><small>池座 · 戏单细读</small><h2 id="title">戏园在哪里？</h2><p id="note" aria-live="polite">从右往左看，第一行写着前门外的地址。紧接着的一行，藏着这座戏园的名字。</p>
  <div class="buttons"><button class="prev">找出园名</button><button class="primary">回到池座</button></div></section></div>`);
@@ -306,7 +309,7 @@ function showBill(){
  $('.primary').onclick=()=>{modal.close();room(3)};
 }
 window.addEventListener('keydown',e=>{
- if(modal.open)return;
+ if(modal.open||e.target.closest('#soundBox'))return;
  if(e.key==='Escape')clean(false);
  if(e.ctrlKey||e.metaKey||e.altKey||busy)return;
  const actions={ArrowLeft:()=>move(32,0),ArrowRight:()=>move(-32,0),ArrowUp:()=>move(0,30),ArrowDown:()=>move(0,-30),'+':()=>magnify(1.1),'-':()=>magnify(.9),Home:focus};

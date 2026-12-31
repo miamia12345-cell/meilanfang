@@ -55,6 +55,12 @@ small{font-size:13px}
 #album span{bottom:auto;top:calc(100% + 6px)}
 .spot:hover em,.spot:hover span{background:var(--red)}
 .spot:hover em{box-shadow:0 0 0 10px #fff7de5c}
+/* 总览只保留圆点，隐藏的文字不遮挡模型拖动，仍可供读屏识别。 */
+:is(.cover,.model) .spot span{opacity:0;pointer-events:none}
+:is(.cover,.model) .spot:focus-visible span{opacity:1}
+@media (any-hover:hover){
+ :is(.cover,.model) .spot:hover span{opacity:1}
+}
 .cover,.model{color:var(--ink)}
 .cover button:hover,.model button:hover{color:var(--red)}
 .cover #next:hover,.model #next:hover{color:#fff}
