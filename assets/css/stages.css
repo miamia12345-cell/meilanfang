@@ -1,141 +1,412 @@
+/* 时间封面：一条「之」字蜿蜒的小河，五段章节如老照片拼贴般缓缓浮现 */
 body.is-stages { background: var(--paper); }
-
-.stage-back {
-  position: fixed;
-  top: calc(var(--nav-height) + 18px);
-  left: clamp(22px, 6vw, 64px);
-  z-index: 80;
-  padding: 8px 14px;
-  border: 1px solid rgba(117, 31, 40, .35);
-  background: rgba(251, 247, 239, .94);
-  color: var(--verm);
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: .12em;
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease, border-color .25s ease;
-}
-
-.stage-back:hover,
-.stage-back:focus-visible {
-  background: var(--verm);
-  border-color: var(--verm);
-  color: var(--white);
-}
-
-.stages-view { padding-bottom: 96px; }
-
+.stage-back { position: fixed; top: calc(var(--nav-height) + 18px); left: clamp(22px, 6vw, 64px); z-index: 80; padding: 8px 14px; border: 1px solid rgba(117, 31, 40, .35); background: rgba(251, 247, 239, .94); color: var(--verm); font-family: var(--sans); font-size: 11px; letter-spacing: .12em; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.stage-back:hover, .stage-back:focus-visible { background: var(--verm); border-color: var(--verm); color: var(--white); }
+.stages-view { padding-bottom: 72px; }
 #time .ch[id] { scroll-margin-top: calc(var(--nav-height) + 12px); }
 
 .stages-inner {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 64px 0 40px;
+  padding: 40px 0 20px;
 }
-
+.stages-kicker {
+  margin: 0 0 12px;
+  color: var(--verm);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .34em;
+}
 .stages-lead {
-  max-width: 980px;
-  margin: 0 0 56px;
+  max-width: 920px;
+  margin: 0 0 18px;
   color: rgba(25, 24, 23, .66);
   font-family: var(--serif);
-  font-size: 14px;
-  line-height: 2.1;
+  font-size: 13.5px;
+  line-height: 2;
   letter-spacing: .04em;
 }
 
-.stage-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+/* ---------- 记忆长卷：层叠纸页 + 之字溪流 ---------- */
+.journey {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 740;
+  margin: 0 auto;
+  overflow: visible;
+  background:
+    radial-gradient(ellipse 46% 30% at 14% 74%, rgba(182, 154, 102, .10), transparent 72%),
+    radial-gradient(ellipse 42% 28% at 86% 22%, rgba(117, 31, 40, .05), transparent 72%);
+}
+/* 层叠的柔和纸页，营造手账拼贴的沉浸感 */
+.journey-papers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  animation: jFade 1.4s ease .05s forwards;
+}
+.journey-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
+/* 打字机角标与手写题记 */
+.journey-meta {
+  position: absolute;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: rgba(25, 24, 23, .34);
+  pointer-events: none;
+  opacity: 0;
+  animation: jFade 1s ease 1.6s forwards;
+}
+.journey-meta.file { right: 1.5%; bottom: 3%; top: auto; left: auto; text-align: right; line-height: 1.9; }
+.journey-meta.file strong { display: block; font-weight: 400; color: rgba(117, 31, 40, .52); letter-spacing: .26em; }
+.journey-meta.inscribe {
+  right: 1.5%;
+  top: 3.2%;
+  font-family: var(--kai);
+  font-size: 15px;
+  letter-spacing: .3em;
+  color: rgba(117, 31, 40, .5);
+}
+.journey-label {
+  position: absolute;
+  font-family: var(--kai);
+  font-size: 13px;
+  letter-spacing: .22em;
+  color: rgba(117, 31, 40, .62);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  animation: jLabelIn .9s ease 1.85s backwards;
+}
+.journey-label.start { left: 0; top: 61%; }
+.journey-label.end { right: 0; top: 58%; }
+
+/* 每个节点：以溪流上的点 (--x, --y) 为锚 */
+.stage-stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+/* 朱红印章圆点，落在溪流上 */
+.stage-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--verm);
+  border: 1px solid rgba(182, 154, 102, .85);
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgba(117, 31, 40, .24);
+  color: var(--white);
+  font-family: var(--kai);
+  font-size: 16px;
+  line-height: 1;
+  animation: jDotIn .7s cubic-bezier(.2, .9, .3, 1.25) var(--dot-delay) backwards;
+  transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+}
+.stage-dot i { font-style: normal; }
+/* 引线 */
+.stage-stem {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(var(--verm), rgba(182, 154, 102, .75));
+  opacity: .7;
+  animation: jStemIn .6s ease var(--card-delay) backwards;
+  transition: opacity .35s ease;
+}
+.stage-stop.is-up .stage-stem { bottom: 19px; transform-origin: bottom; }
+.stage-stop.is-down .stage-stem { top: 19px; transform-origin: top; }
+
+/* ---------- 老照片拼贴卡：原版尺寸，清晰可读 ---------- */
 .stage-card {
-  position: relative;
-  min-height: 332px;
-  padding: 28px 20px 26px;
-  border: 0;
-  border-top: 1px solid var(--paper-line);
-  border-radius: 2px;
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%) rotate(var(--rot, 0deg));
+  width: 216px;
+  padding: 9px 9px 13px;
   background: var(--white);
+  border: 1px solid rgba(182, 154, 102, .32);
+  border-radius: 2px;
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   font-family: var(--serif);
-  transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+  box-shadow: 0 12px 28px rgba(25, 24, 23, .10), 0 2px 5px rgba(25, 24, 23, .06);
+  animation: jCardIn .9s cubic-bezier(.22, .8, .3, 1) var(--card-delay) backwards;
+  transition: transform .42s cubic-bezier(.22, .8, .3, 1), box-shadow .42s ease, background .42s ease;
 }
-
+.stage-stop.is-up .stage-card { bottom: 47px; }
+.stage-stop.is-down .stage-card { top: 47px; }
+/* 悬停：照片被轻轻扶正、托起 */
+.stage-stop.is-up .stage-card:hover,
+.stage-stop.is-up .stage-card:focus-visible { transform: translateX(-50%) translateY(-8px) rotate(0deg); }
+.stage-stop.is-down .stage-card:hover,
+.stage-stop.is-down .stage-card:focus-visible { transform: translateX(-50%) translateY(8px) rotate(0deg); }
 .stage-card:hover,
 .stage-card:focus-visible {
-  transform: translateY(-6px);
   background: #fffdf8;
-  box-shadow: 0 18px 42px rgba(25, 24, 23, .09);
+  box-shadow: 0 22px 46px rgba(117, 31, 40, .16), 0 3px 8px rgba(25, 24, 23, .08);
+  z-index: 5;
+}
+.stage-stop:hover .stage-dot,
+.stage-stop:focus-within .stage-dot {
+  transform: translate(-50%, -50%) scale(1.14);
+  background: var(--verm-origin);
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px rgba(182, 154, 102, .65);
+}
+.stage-stop:hover .stage-stem,
+.stage-stop:focus-within .stage-stem { opacity: 1; }
+
+/* 拍立得斜贴的和纸胶带 */
+.stage-card::before {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, rgba(216, 198, 155, .72) 0 6px, rgba(205, 184, 138, .62) 6px 7px);
+  box-shadow: 0 1px 3px rgba(25, 24, 23, .08);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  animation: jFade .7s ease calc(var(--card-delay) + .3s) forwards;
+}
+.style-tape-l .stage-card::before { left: -14px; top: -8px; transform: rotate(-28deg); }
+.style-tape-r .stage-card::before { right: -14px; top: -8px; transform: rotate(26deg); }
+.style-tape-t .stage-card::before { left: 50%; top: -9px; transform: translateX(-50%) rotate(-3deg); width: 72px; }
+
+/* 照片：统一裁成横幅，控制卡片高度，保留做旧质感 */
+.stage-photo {
+  display: block;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  background: var(--paper-deep);
+  border: 1px solid rgba(25, 24, 23, .08);
+}
+.stage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  filter: sepia(.18) contrast(1.03) saturate(.92);
+  transition: transform .65s cubic-bezier(.22, .8, .3, 1), filter .45s ease;
+}
+/* 个别竖幅人像调整取景，保留人物主体 */
+.style-portrait .stage-photo { height: 148px; }
+.style-portrait .stage-photo img { object-position: center 20%; }
+.stage-card:hover .stage-photo img,
+.stage-card:focus-visible .stage-photo img { transform: scale(1.05); filter: sepia(.05) contrast(1.05) saturate(1); }
+
+/* 不同的趣味边框样式 */
+/* 胶片齿孔 */
+.style-film .stage-card {
+  padding: 13px 15px 13px;
+  background: #2d2825;
+  border-color: rgba(182, 154, 102, .35);
+}
+.style-film .stage-photo { border: 0; }
+.style-film .stage-body { color: #EDE6D8; padding: 0; }
+.style-film .stage-years,
+.style-film .stage-desc,
+.style-film .stage-route,
+.style-film .stage-count { color: rgba(237, 230, 216, .62); }
+.style-film .stage-note { color: #D8C69B; }
+.style-film .stage-route { border-top-color: rgba(216, 198, 155, .24); }
+.style-film .stage-count strong { color: #E39A8E; }
+/* 胶片上下打孔 */
+.style-film .stage-card::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--paper) 0 6px, transparent 6px 13px);
+  pointer-events: none;
+}
+/* 票根齿孔边 */
+.style-ticket .stage-card {
+  border: 1px dashed rgba(117, 31, 40, .38);
+  background: #FCF6E9;
 }
 
-.stage-no {
+/* 拍立得下缘手写签注 */
+.stage-note {
   display: block;
+  margin-top: 9px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid rgba(182, 154, 102, .3);
   color: var(--verm);
   font-family: var(--kai);
-  font-size: 13px;
-  letter-spacing: .16em;
+  font-size: 12.5px;
+  letter-spacing: .12em;
 }
-
+.stage-body { display: block; padding: 9px 2px 0; }
 .stage-years {
   display: block;
-  margin-top: 42px;
-  color: rgba(25, 24, 23, .5);
+  color: rgba(25, 24, 23, .46);
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: .14em;
 }
-
 .stage-title {
   display: block;
-  margin-top: 10px;
-  font-size: clamp(20px, 1.9vw, 28px);
+  margin-top: 4px;
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: .06em;
 }
-
 .stage-desc {
   display: block;
-  margin-top: 26px;
-  color: rgba(25, 24, 23, .68);
-  font-size: 12.5px;
-  line-height: 1.9;
+  margin-top: 7px;
+  color: rgba(25, 24, 23, .66);
+  font-size: 11.5px;
+  line-height: 1.75;
 }
-
 .stage-route {
   display: block;
-  margin-top: 26px;
-  color: rgba(25, 24, 23, .48);
-  font-size: 10.5px;
-  line-height: 1.85;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--paper-line);
+  color: rgba(25, 24, 23, .46);
+  font-size: 9.5px;
+  line-height: 1.65;
   letter-spacing: .02em;
 }
-
 .stage-count {
   display: block;
-  margin-top: 18px;
-  color: rgba(25, 24, 23, .5);
-  font-size: 10.5px;
+  margin-top: 7px;
+  color: rgba(25, 24, 23, .48);
+  font-size: 10px;
   letter-spacing: .08em;
 }
+.stage-count strong { color: var(--verm); font-size: 13px; font-weight: 400; }
 
-.stage-count strong {
-  color: var(--verm);
-  font-size: 13px;
-  font-weight: 400;
+/* ---------- 入场动画：溪流缓缓绘出，照片依次浮现 ---------- */
+.journey-main,
+.journey-glow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: jDraw 2.1s cubic-bezier(.25, .6, .3, 1) .15s forwards;
+}
+.journey-trace { opacity: 0; animation: jFade .9s ease 1.6s forwards; }
+.journey-ripple { opacity: 0; animation: jFade 1s ease 1.5s forwards; }
+.journey-cap { opacity: 0; animation: jFade .8s ease 1.9s forwards; }
+
+@keyframes jDraw { to { stroke-dashoffset: 0; } }
+@keyframes jFade { to { opacity: 1; } }
+@keyframes jLabelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes jDotIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes jStemIn {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: .7; transform: scaleY(1); }
+}
+@keyframes jCardIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(22px) rotate(calc(var(--rot, 0deg) - 3deg)); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) rotate(var(--rot, 0deg)); }
 }
 
-@media (max-width: 1000px) {
-  .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage-card:last-child { grid-column: 1 / -1; min-height: 240px; }
+/* ---------- 窄屏：改为竖向记忆轴 ---------- */
+@media (max-width: 980px) {
+  .journey {
+    width: 100%;
+    aspect-ratio: auto;
+    margin: 44px auto 0;
+    padding: 60px 0 24px 12px;
+  }
+  .journey-papers, .journey-curve { display: none; }
+  .journey-meta.file { left: 12px; top: 6px; right: auto; bottom: auto; text-align: left; }
+  .journey-meta.inscribe { right: 12px; top: 6px; }
+  .journey::before {
+    content: "";
+    position: absolute;
+    top: 82px;
+    bottom: 22px;
+    left: 30px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(182, 154, 102, .35), var(--verm), rgba(182, 154, 102, .35));
+  }
+  .journey-label { display: none; }
+  .stage-stop {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    display: block;
+    padding: 0 0 34px 74px;
+  }
+  .stage-stop:last-child { padding-bottom: 0; }
+  .stage-dot { left: 30px; top: 22px; }
+  .stage-stop:hover .stage-dot,
+  .stage-stop:focus-within .stage-dot { transform: translate(-50%, -50%) scale(1.12); }
+  .stage-stem {
+    left: 30px;
+    top: 41px;
+    bottom: auto;
+    width: 1px;
+    height: calc(100% - 41px);
+    background: linear-gradient(var(--verm), rgba(182, 154, 102, .4));
+  }
+  .stage-card,
+  .stage-stop.is-up .stage-card,
+  .stage-stop.is-down .stage-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: min(280px, 100%);
+  }
+  .stage-stop.is-up .stage-card:hover,
+  .stage-stop.is-down .stage-card:hover,
+  .stage-stop.is-up .stage-card:focus-visible,
+  .stage-stop.is-down .stage-card:focus-visible { transform: translateY(-4px); }
+  @keyframes jCardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
-
 @media (max-width: 600px) {
   .stages-inner { width: calc(100% - 32px); padding-top: 42px; }
-  .stage-grid { grid-template-columns: 1fr; }
-  .stage-card:last-child { grid-column: auto; }
-  .stage-years { margin-top: 28px; }
+  .journey-meta.inscribe { display: none; }
+  .stage-stop { padding-left: 62px; }
+  .stage-dot, .stage-stem { left: 24px; }
+  .journey::before { left: 24px; }
+  .stage-card, .stage-stop.is-up .stage-card, .stage-stop.is-down .stage-card { width: min(260px, 100%); }
+}
+
+/* 尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .journey-papers, .journey-main, .journey-glow, .journey-trace, .journey-ripple, .journey-cap,
+  .journey-meta, .journey-label, .stage-dot, .stage-stem, .stage-card, .stage-card::before {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
